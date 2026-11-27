@@ -1,0 +1,29 @@
+
+services:
+  web:
+      build: .
+          ports:
+                - "8080:80"
+                    restart: unless-stopped
+                        depends_on:
+                              - db
+                                  environment:
+                                        DB_HOST: db
+                                              DB_PORT: 5432
+                                                    DB_NAME: apprentissage
+                                                          DB_USER: postgres
+                                                                DB_PASSWORD: mot_de_passe_local
+
+                                                                  db:
+                                                                      image: postgres:16
+                                                                          restart: unless-stopped
+                                                                              environment:
+                                                                                    POSTGRES_DB: apprentissage
+                                                                                          POSTGRES_USER: postgres
+                                                                                                POSTGRES_PASSWORD: mot_de_passe_local
+                                                                                                    volumes:
+                                                                                                          - postgres_data:/var/lib/postgresql/data
+
+                                                                                                          volumes:
+                                                                                                            postgres_data:
+                                                                                                            

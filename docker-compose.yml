@@ -1,29 +1,36 @@
+YAML
 
 services:
   web:
-      build: .
-          ports:
-                - "8080:80"
-                    restart: unless-stopped
-                        depends_on:
-                              - db
-                                  environment:
-                                        DB_HOST: db
-                                              DB_PORT: 5432
-                                                    DB_NAME: apprentissage
-                                                          DB_USER: postgres
-                                                                DB_PASSWORD: mot_de_passe_local
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      PORT: 80
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: apprentissage
+      DB_USER: postgres
+      DB_PASSWORD: ${DB_PASSWORD:-mot_de_passe_local}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
 
-                                                                  db:
-                                                                      image: postgres:16
-                                                                          restart: unless-stopped
-                                                                              environment:
-                                                                                    POSTGRES_DB: apprentissage
-                                                                                          POSTGRES_USER: postgres
-                                                                                                POSTGRES_PASSWORD: mot_de_passe_local
-                                                                                                    volumes:
-                                                                                                          - postgres_data:/var/lib/postgresql/data
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: apprentissage
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-mot_de_passe_local}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d apprentissage"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
 
-                                                                                                          volumes:
-                                                                                                            postgres_data:
-                                                                                                            
+volumes:
+  postgres_data:

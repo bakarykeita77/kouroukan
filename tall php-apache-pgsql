@@ -1,0 +1,54 @@
+[32mcomposer[0m/stable 2.10.1 all
+  Dependency Manager for PHP
+
+[32mdoxygen[0m/stable 1.17.0 aarch64
+  A documentation system for C++, C, Java, IDL and PHP
+
+[32mphp[0m/stable,now 8.5.1 aarch64 [installed]
+  Server-side, HTML-embedded scripting language
+
+[32mphp-apache[0m/stable 8.5.1 aarch64
+  Apache 2.0 Handler module for PHP
+
+[32mphp-apache-ldap[0m/stable 8.5.1 aarch64
+  LDAP module for PHP/Apache
+
+[32mphp-apache-pgsql[0m/stable 8.5.1 aarch64
+  PostgreSQL modules for PHP/Apache
+
+[32mphp-apache-sodium[0m/stable 8.5.1 aarch64
+  Sodium module for PHP/Apache
+
+[32mphp-apcu[0m/stable 5.1.28 aarch64
+  APCu - APC User Cache
+
+[32mphp-fpm[0m/stable 8.5.1 aarch64
+  FastCGI Process Manager for PHP
+
+[32mphp-gd[0m/stable 8.5.1 aarch64
+  gd module for PHP
+
+[32mphp-imagick[0m/stable 3.8.1-1 aarch64
+  The Imagick PHP extension
+
+[32mphp-ldap[0m/stable 8.5.1 aarch64
+  LDAP module for PHP
+
+[32mphp-pgsql[0m/stable,now 8.5.1 aarch64 [installed]
+  PostgreSQL modules for PHP
+
+[32mphp-psr[0m/stable 1.2.0-4 aarch64
+  PHP extension providing the accepted PSR interfaces
+
+[32mphp-redis[0m/stable 6.3.0RC1 aarch64
+  PHP extension for interfacing with Redis
+
+[32mphp-sodium[0m/stable 8.5.1 aarch64
+  Sodium module for PHP
+
+[32mphp-zephir-parser[0m/stable 2.0.4 aarch64
+  The Zephir Parser delivered as a C extension for the PHP language
+
+[32mphpmyadmin[0m/stable 5.2.3-1 all
+  A PHP tool for administering MySQL and MariaDB databases
+

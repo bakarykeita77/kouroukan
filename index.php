@@ -14,8 +14,8 @@
 <body>
     <div class="container" id="index_container">
         
-        <div class="page_head"><?php require('php/tete-de-page.php'); ?></div>
-        <?php require('php/haut-de-page.php'); ?>
+        <div class="page_head"><?php require_once _DIR_ . 'php/tete-de-page.php'; ?></div>
+        <?php require_once _DIR_ . 'php/haut-de-page.php'; ?>
 
         <div class="direction" id="accueil_body">
 

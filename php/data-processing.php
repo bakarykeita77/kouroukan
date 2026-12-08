@@ -1,5 +1,5 @@
 <?php
-    require_once('actions.php');
+    require_once _DIR_ . 'actions.php';
 
 /* Reception des donnees envoyes de form de connexion */
     $client_email = isset($_GET['client_email'])? $_GET['client_email']:'';

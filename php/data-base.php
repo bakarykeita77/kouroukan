@@ -2,7 +2,7 @@
    // header("location:http://localhost/phpmyadmin/"); 
 
   //  $sql_database = "CREATE DATABASE IF NOT EXISTS `kouroukan`";
-   require("connexionToDB.php");
+   require _dir_ . "connexionToDB.php";
    global $db;
 
  /*------------------------------------------------------------------------------------------------------ */   

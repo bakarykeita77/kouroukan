@@ -7,7 +7,7 @@
 	<link rel = "stylesheet" href = "../css/inscription.css"/>
 </head>
 <body>
-	<div><?php include("tete-de-page.php"); ?></div>    
+	<div><?php include _DIR_ . "tete-de-page.php"; ?></div>    
     <div class="cover">
 		<div id="inscription_container">
 

@@ -11,8 +11,8 @@
 </head>
 <body>
             
-    <div class="page_head"><?php require('tete-de-page.php'); ?></div>
-    <?php require('haut-de-page.php'); ?>
+    <div class="page_head"><?php require _dir_ . 'tete-de-page.php'); ?></div>
+    <?php require _dir_ . 'haut-de-page.php'; ?>
     <h1>ߞߊ߬ߙߊ߲߬ߜߍ</h1>
     
 </body>

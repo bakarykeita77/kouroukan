@@ -1,6 +1,6 @@
 <?php 
 	
-	require_once ("fonctions/fonctions_php.php");
+	require_once _DIR_ . "fonctions/fonctions_php.php";
 
 	global $db;
 

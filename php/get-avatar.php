@@ -1,5 +1,5 @@
 <?php
-    include('connexionToDB.php');
+    include _DIR_ . 'connexionToDB.php';
     global $db;
     
     $id_client = $_GET['id_client'];

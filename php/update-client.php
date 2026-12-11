@@ -1,6 +1,6 @@
 <?php
     
-    require_once _DIR_ . "phpFonctions.php";
+    require_once __DIR__ . "/phpFonctions.php";
     global $db;
     
     $get_action = $_GET['get_action'];

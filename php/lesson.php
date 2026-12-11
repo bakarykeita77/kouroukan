@@ -34,7 +34,7 @@ if(isset($_SESSION["id_client"])) {
 
     <body>
         <div class="container">
-            <div class="page_head"><?php require _dir_ . 'tete-de-page.php'; ?></div>
+            <div class="page_head"><?php require __DIR__ . '/tete-de-page.php'; ?></div>
             <div class="page_body">
              <!--Direction-------------------------------------------------------------------------------------------------------------------------->
                 <div class="direction">
@@ -58,7 +58,7 @@ if(isset($_SESSION["id_client"])) {
 
                  <!--travaux_container------------------------------------------------------------------------------------------------------------
                     Le container des travaux qui trace tous les travaux effectués par l'étudiant -->  
-                    <div id="travaux_container"><?php include _DIR_ . "travaux.php"; ?></div>
+                    <div id="travaux_container"><?php include __DIR__ . "/travaux.php"; ?></div>
                 </div>
              <!--salle_de_classe-------------------------------------------------------------------------------------------------------------------- 
                 Cette div se superpose sur la div direction et contient tous les cours à suivre par l'étudiant---------------------------------------->
@@ -113,7 +113,7 @@ if(isset($_SESSION["id_client"])) {
                          <!--Course foot ------------------------------------------------------------------ -->
                             <div class="course_foot" id="apprentissage_foot">
                                 
-                                <div class="parametres_container" id="parametre_lesson_container"> <?php include _DIR_ . "parametre.php"; ?> </div>
+                                <div class="parametres_container" id="parametre_lesson_container"> <?php include __DIR__ . "/parametre.php"; ?> </div>
                                 <div id='panneaux'></div>
                                 <div class="dialogue_btns" id="apprentissage_dialogue_btns"></div>
                                 <div class="redirection_btns" id="apprentissage_redirection_btns">
@@ -292,7 +292,7 @@ if(isset($_SESSION["id_client"])) {
                                     </div>
                                 </div>
 
-                                <div class="clavier_container" id="clavier_evaluation"><?php include _DIR_ . "clavier.php"; ?></div>
+                                <div class="clavier_container" id="clavier_evaluation"><?php include __DIR__ . "/clavier.php"; ?></div>
 
                                 <div class="dialogue_btns" id="evaluation_dialogue_btns">
                                     <div class="question_btn" id="evaluation_question_btn"></div>
@@ -311,7 +311,7 @@ if(isset($_SESSION["id_client"])) {
                     
                     </div>
                  <!--Resultat------------------------------------------------------------------------------------------------------------------------>
-                    <div class="resultat_container"><?php include _DIR_ . "resultat.php"; ?></div>
+                    <div class="resultat_container"><?php include __DIR__ . "/resultat.php"; ?></div>
 
                  <!--Form pour envoi des données-----------------------------------------------------------------------------------------------------
                     Cette div envoi les resultats des études à actions.php qui à son tour les envoi à la base de données----------------------------->

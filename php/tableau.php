@@ -57,15 +57,15 @@
 		<textarea readonly="false" id="tableau_noir"></textarea>
 	</form>
 
-	<div class = "outils" id = "cadre_assistant"> <?php include _DIR_ . "assistant.php"; ?> </div>
-	<div class = "outils" id = "cadre_memoire"  > <?php include _DIR_ . "memoire.php";   ?> </div>
+	<div class = "outils" id = "cadre_assistant"> <?php include __DIR__ . "/assistant.php"; ?> </div>
+	<div class = "outils" id = "cadre_memoire"  > <?php include __DIR__ . "/memoire.php";   ?> </div>
 	<div class = "outils" id = "clavier_tableau"> 
 		<span id="fermer_clavier">&times;</span>		     
-		<?php include _DIR_ . "clavier.php";   ?>
+		<?php include __DIR__ . "/clavier.php";   ?>
 	</div>
-	<div class = "outils" id = "cadre_smartboard"> <?php include _DIR_ . "smartboard.php";?> </div>
+	<div class = "outils" id = "cadre_smartboard"> <?php include __DIR__ . "/smartboard.php";?> </div>
 
-	<?php include _DIR_ . "/fonctions/fonctions_tableau.php"; ?>
+	<?php include __DIR__ . "/fonctions/fonctions_tableau.php"; ?>
 	<script src="../jquery-3.3.1.js" type="text/javascript"></script>
 	<script src="../js/tableau.js" type="text/javascript"></script>
 	<script src="../js/assistant.js" type="text/javascript"></script>

@@ -1,6 +1,6 @@
 <?php
     
-    require_once _DIR_ . 'actions.php';
+    require_once __DIR__ . '/actions.php';
 
     $clients = getAllClients();
 ?>

@@ -8,7 +8,7 @@
 	<link rel = "stylesheet" href = "../css/connexion.css"/>
 </head>
 <body>
-	<div><?php include _DIR_ . "tete-de-page.php"; ?></div>    
+	<div><?php include __DIR__ . "/tete-de-page.php"; ?></div>    
     <div class="cover">
 		 
         <div id="connexion_container">

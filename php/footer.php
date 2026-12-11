@@ -5,7 +5,7 @@
 	<meta charset="utf-8">
 	<style>
 	    <?php
-	        include _DIR_ . "../css/footer.css";
+	        include __DIR__ . "/../css/footer.css";
 	    ?>
 	</style>
 </head>

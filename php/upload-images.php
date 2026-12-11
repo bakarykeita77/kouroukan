@@ -10,7 +10,7 @@
         
         if($_SESSION["id_client"]){
             
-            include _DIR_ . 'connexionToDB.php';
+            include __DIR__ . '/connexionToDB.php';
             global $db;
             
             if(!empty($_FILES['image']['tmp_name'])){

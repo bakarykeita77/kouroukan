@@ -4,7 +4,7 @@
     	<title>assistant</title>
     	<meta charset = "utf-8">
     	<style>
-    	<?php include _DIR_ . "../css/assistant.css"; ?>
+    	<?php include __DIR__ . "/../css/assistant.css"; ?>
     	</style>
     </head>
     

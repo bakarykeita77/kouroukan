@@ -13,5 +13,5 @@
 
 	$js = scandir('js');
 
-//	if(in_array($page.'.js',$js)) { include _DIR_ . 'js/'.$page.'.js'; }
+//	if(in_array($page.'.js',$js)) { include __DIR__ . '/js/'.$page.'.js'; }
 ?>

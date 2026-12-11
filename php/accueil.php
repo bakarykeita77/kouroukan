@@ -8,7 +8,7 @@ session_start();
     if($client_email != '' && $client_pass != ''){
       
       // Connexion à la base de données
-        require _dir_ . "connexionToDB.php");
+        require __DIR__ . "/connexionToDB.php";
         global $db;
 
       /*---------------------------------------------------------------------------------------------------*/
@@ -69,8 +69,8 @@ session_start();
          </div> 
       <!----------------------------------------------------------------------------------------------------->  
 
-        <div class="page_head"><?php require _dir_ . 'tete-de-page.php'); ?></div>
-        <?php require _dir_ . 'haut-de-page.php'; ?>
+        <div class="page_head"><?php require __DIR__ . '/tete-de-page.php'; ?></div>
+        <?php require __DIR__ . '/haut-de-page.php'; ?>
         <div class="page_body">
             <div id="reception">
                 <div id="reception_content">

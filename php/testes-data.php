@@ -1,6 +1,6 @@
 <?php
 session_start();
-include _DIR_ . "connexionToDB.php";
+include __DIR__ . "/connexionToDB.php";
 global $db;
 
 if($_SESSION['connected']){

@@ -53,7 +53,7 @@
                     </div>
                 </div>
 
-                <div class="clavier_container" id="pratique_clavier_container"><?php include _DIR_ . "clavier.php"; ?></div>
+                <div class="clavier_container" id="pratique_clavier_container"><?php include __DIR__ . "/clavier.php"; ?></div>
             </div>
         </div>
 

@@ -29,7 +29,7 @@
 
 	</div>
 -->	
-    <?php include _DIR_ . "dictionnaire.php"; ?>
+    <?php include __DIR__ . "/dictionnaire.php"; ?>
     
 	<div id="smartboard">
 	    <form method="POST" id="recherche_form">

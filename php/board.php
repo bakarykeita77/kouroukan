@@ -19,7 +19,7 @@
 	<script src="../fonctions.js"></script>
 </head>
 <body>
-    <div class="page_head"><?php require _DIR_ . 'tete-de-page.php'; ?></div>
+    <div class="page_head"><?php require __DIR__ . '/tete-de-page.php'; ?></div>
 
     <div id="board_div">
         <div id="board_entete">
@@ -39,12 +39,12 @@
         <form action="#" id="tableau_form"> <textarea name="" id="tableau_noir" cols="30" rows="10"></textarea> </form>
     </div>
     <div class="outils">
-    	<?php include _DIR_ . "parametres_tableau.php"; ?>
-    	<?php include _DIR_ . "assistant.php"; ?>
-    	<?php include _DIR_ . "memoire.php"; ?>
-    	<?php include _DIR_ . "smartboard.php";?>
+    	<?php include __DIR__ . "/parametres_tableau.php"; ?>
+    	<?php include __DIR__ . "/assistant.php"; ?>
+    	<?php include __DIR__ . "/memoire.php"; ?>
+    	<?php include __DIR__ . "/smartboard.php";?>
     </div>
-    <?php include _DIR_ . "../fonctions/fonctions_tableau.php"; ?>
+    <?php include __DIR__ . "/../fonctions/fonctions_tableau.php"; ?>
     
     <script src="../js/parametres_tableau.js"></script>
     <script src="../js/assistant.js"></script>

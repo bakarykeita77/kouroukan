@@ -1,4 +1,3 @@
-
 FROM php:8.2-apache
 
 # Installer PostgreSQL et les extensions PHP

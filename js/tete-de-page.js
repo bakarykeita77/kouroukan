@@ -1,4 +1,5 @@
 $('document').ready(function () {
+ alert("yes");   
     if (document.getElementById('id_client') != null) {
 
         /* 

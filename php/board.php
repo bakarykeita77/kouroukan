@@ -19,7 +19,7 @@
 	<script src="../fonctions.js"></script>
 </head>
 <body>
-    <div class="page_head"><?php require __DIR__ . '/tete-de-page.php'; ?></div>
+    <div class="page_head"><?php require_once __DIR__ . '/../tete-de-page.php'; ?></div>
 
     <div id="board_div">
         <div id="board_entete">

@@ -34,7 +34,7 @@ if(isset($_SESSION["id_client"])) {
 
     <body>
         <div class="container">
-            <div class="page_head"><?php require __DIR__ . '/tete-de-page.php'; ?></div>
+            <div class="page_head"><?php require __DIR__ . '/../includes/tete-de-page.php'; ?></div>
             <div class="page_body">
              <!--Direction-------------------------------------------------------------------------------------------------------------------------->
                 <div class="direction">
@@ -58,7 +58,7 @@ if(isset($_SESSION["id_client"])) {
 
                  <!--travaux_container------------------------------------------------------------------------------------------------------------
                     Le container des travaux qui trace tous les travaux effectués par l'étudiant -->  
-                    <div id="travaux_container"><?php include __DIR__ . "/travaux.php"; ?></div>
+                    <div id="travaux_container"><?php include __DIR__ . "/../includes/travaux.php"; ?></div>
                 </div>
              <!--salle_de_classe-------------------------------------------------------------------------------------------------------------------- 
                 Cette div se superpose sur la div direction et contient tous les cours à suivre par l'étudiant---------------------------------------->

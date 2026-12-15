@@ -1572,22 +1572,20 @@ function lectureSemiAutomatique() {
         });
     });
 }
-function lessonHTML1(table, table_id = '#') {
-
+function lessonHTML1(tableau, table_id = '#') {
     var table = "<table class = 'table_parlante' id='" + table_id + "'>\n";
-
-    for (var i = 0; i < table.length - table.length % 7; i += 7) {
+    for (var i = 0; i < tableau.length - tableau.length % 7; i += 7) {
         table += "<tr>\n";
-        for (var j = 0; j < 7; j++) table += "<td>" + table[i + j] + "</td>\n";
+        for (var j = 0; j < 7; j++) table += "<td>" + tableau[i + j] + "</td>\n";
         table += "</tr>\n";
     }
-    for (var k = table.length - table.length % 7; k < table.length; k += table.length % 7) {
+    for (var k = tableau.length - tableau.length % 7; k < tableau.length; k += tableau.length % 7) {
         table += "<tr>\n";
-        for (var l = 0; l < table.length % 7; l++) table += "<td>" + table[k + l] + "</td>\n";
+        for (var l = 0; l < tableau.length % 7; l++) table += "<td>" + tableau[k + l] + "</td>\n";
         table += "</tr>\n";
     }
     table += "</table>";
-
+    
     return table;
 }
 function lessonHTML2() {

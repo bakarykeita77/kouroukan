@@ -72,15 +72,15 @@
 					<div id="menu_deroulant">
 						<ul>
 							<li id="home"   ><a href = "../index.php"         ><i class="fa-regular fa-house"       ></i><span>ߝߊ߲ߓߊ  </span></a></li>
-							<li id="home"   ><a href = "../php/programmes.php"><i class="fa-solid fa-book-open"     ></i><span>ߥߟߊ߬ߘߊ </span></a></li>
-							<li id="blog"   ><a href = "../php/blog.php"      ><i class="fa-regular fa-file-lines"  ></i><span>ߞߊ߬ߙߊ߲߬ߜߍ</span></a></li>
-							<li id="contact"><a href = "../php/contact.php"   ><i class="fa-regular fa-address-card"></i><span>ߛߊ߲߬ߓߊ߬ߕߐ߮</span></a></li>
+							<li id="home"   ><a href = "programmes.php"><i class="fa-solid fa-book-open"     ></i><span>ߥߟߊ߬ߘߊ </span></a></li>
+							<li id="blog"   ><a href = "blog.php"      ><i class="fa-regular fa-file-lines"  ></i><span>ߞߊ߬ߙߊ߲߬ߜߍ</span></a></li>
+							<li id="contact"><a href = "contact.php"   ><i class="fa-regular fa-address-card"></i><span>ߛߊ߲߬ߓߊ߬ߕߐ߮</span></a></li>
 						</ul>
 					</div>
 					
 					<div id="menu_non_deroulant">
 						<ul>
-							<li id="menu_board"><a href="/kouroukan/php/board.php"><i class="fa-sharp fa-regular fa-keyboard"></i><span>ߥߟߊ߬ߓߊ</span></a></li>
+							<li id="menu_board"><a href="board.php"><i class="fa-sharp fa-regular fa-keyboard"></i><span>ߥߟߊ߬ߓߊ</span></a></li>
 						</ul>
 					</div>
 				</div>
@@ -92,9 +92,9 @@
 				<div id = "nav">
 					<div id="menu_deroulant">
 						<ul>
-							<li id="connexion"><a href = "/kouroukan/php/connexion.php"><i class="fa-solid fa-globe"></i><span>ߌ ߜߊ߲߬ߞߎ߲߬</span></a></li>
-							<li id="inscription"><a href = "/kouroukan/php/inscription.php"><i class="fa-solid fa-user-plus"></i><span>ߌ ߕߐ߮ ߛߓߍ߫</span></a></li>
-							<li id="contact"><a href = "/kouroukan/php/contact.php"><i class="fa-regular fa-address-card"></i><span>ߊ߲ ߠߊߛߐ߬ߘߐ߲߬</span></a></li>
+							<li id="connexion"><a href = "connexion.php"><i class="fa-solid fa-globe"></i><span>ߌ ߜߊ߲߬ߞߎ߲߬</span></a></li>
+							<li id="inscription"><a href = "inscription.php"><i class="fa-solid fa-user-plus"></i><span>ߌ ߕߐ߮ ߛߓߍ߫</span></a></li>
+							<li id="contact"><a href = "contact.php"><i class="fa-regular fa-address-card"></i><span>ߊ߲ ߠߊߛߐ߬ߘߐ߲߬</span></a></li>
 						</ul>
 					</div>
 				</div>
@@ -102,19 +102,18 @@
 		</div>
 	<?php }; ?>
 	
-	<script src="../js/tete-de-page.js"></script>
 <?php
 	}else{
 ?>	
-	<link rel="stylesheet" href="css_fa/all.css"/>
-	<link rel="stylesheet" href="css/class.css"/>
-	<link rel="stylesheet" href="css/tete-de-page.css"/>
-	<link rel="stylesheet" href="css/resultat.css"/>
+	<link rel="stylesheet" href="../css_fa/all.css"/>
+	<link rel="stylesheet" href="../css/class.css"/>
+	<link rel="stylesheet" href="../css/tete-de-page.css"/>
+	<link rel="stylesheet" href="../css/resultat.css"/>
 
-	<script src="jquery-3.3.1.js"></script>
-	<script src="fonctions.js"></script>
-	<script src="js/icones.js"></script>
-	<script src="js/caracteres.js"></script>
+	<script src="../jquery-3.3.1.js"></script>
+	<script src="../fonctions.js"></script>
+	<script src="../js/icones.js"></script>
+	<script src="../js/caracteres.js"></script>
 
 	<?php if(isset($_SESSION["id_client"])) { ?>
 		<div id="tete_de_page_container">
@@ -196,9 +195,9 @@
 				<div id = "nav">
 					<div id="menu_deroulant">
 						<ul>
-							<li id="connexion"><a href = "/kouroukan/php/connexion.php"><i class="fa-solid fa-globe"></i><span>ߌ ߜߊ߲߬ߞߎ߲߬</span></a></li>
-							<li id="inscription"><a href = "/kouroukan/php/inscription.php"><i class="fa-solid fa-user-plus"></i><span>ߌ ߕߐ߮ ߛߓߍ߫</span></a></li>
-							<li id="contact"><a href = "/kouroukan/php/contact.php"><i class="fa-regular fa-address-card"></i><span>ߊ߲ ߠߊߛߐ߬ߘߐ߲߬</span></a></li>
+							<li id="connexion"><a href = "connexion.php"><i class="fa-solid fa-globe"></i><span>ߌ ߜߊ߲߬ߞߎ߲߬</span></a></li>
+							<li id="inscription"><a href = "inscription.php"><i class="fa-solid fa-user-plus"></i><span>ߌ ߕߐ߮ ߛߓߍ߫</span></a></li>
+							<li id="contact"><a href = "contact.php"><i class="fa-regular fa-address-card"></i><span>ߊ߲ ߠߊߛߐ߬ߘߐ߲߬</span></a></li>
 						</ul>
 					</div>
 				</div>
@@ -206,9 +205,11 @@
 		</div>
 	<?php }; ?>
 
-	<script src="js/tete-de-page.js"></script>
 <?php
 	}
 ?>
+	
+	<script src="../js/tete-de-page.js"></script>
+
 
 <!-- Fin de l'entete de la page -->

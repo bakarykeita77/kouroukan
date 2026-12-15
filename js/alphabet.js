@@ -524,11 +524,10 @@ function alphabet() {
 
 
                     function chargerExercicePreAlphabet() {
-                        
                         chargerEnteteDExercicePreAlphabet();
                         chargerPiedDExercicePreAlphabet();
                         chargerCorpsDExercicePreAlphabet();
-                    
+                            
                         function chargerEnteteDExercicePreAlphabet() {
                             $('#exercice_notification_titre').html('ߛߓߍߛߎ߲ ߡߊ߬ߞߟߏ߬ߟߌ');
                         }
@@ -543,8 +542,8 @@ function alphabet() {
                             var exercice_body_html = lessonHTML1(exercice_pre_questions, '');
                             $('#exercice_body').html(exercice_body_html);
 
-                        /*revision body est chargé mais doit etre invisible jusqu'à l'éxécution de la fonction afficherRevisionAlphabet()*/
-                            $('#revision_body td').css({'opacity':0});
+                         /*revision body est chargé mais doit etre invisible jusqu'à l'éxécution de la fonction afficherRevisionAlphabet()*/
+                            $('#revision_body td').css({'opacity':0});        
                         }  
                     }
                     function afficherExercicePreAlphabet() {

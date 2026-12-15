@@ -1,4 +1,3 @@
-
 <div class="haut_de_page">
     <div id="site_name">
         <h1>ߞߙߎ߬ߞߊ߲߬:</h1>

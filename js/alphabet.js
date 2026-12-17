@@ -933,7 +933,6 @@ function alphabet() {
 
                             $('#revision_correction_btn').click(function(e) { 
                                 e.stopImmediatePropagation();
-
                                 if(i <= total_evaluation_questions) { 
 
                                     $('#revision_container .table_parlante td').css('background-color','rgba(85, 85, 85, 0.25)');
@@ -1045,7 +1044,7 @@ function alphabet() {
                                                     lesson_d_evaluation_pre_alphabet = actualiserLesson(lesson_d_evaluation_pre_alphabet,pre_evaluation_alphabet_partiel);
                 
                                                     console.log(pre_evaluation_alphabet_partiel);
-                                console.log("Fin de pre_evaluation");
+                                                    console.log("Fin de pre_evaluation");
 
                                                     if(lesson_d_apprentissage_pre_alphabet.length < 27) {
                                                         if((cercle_index+1)*total_yellow_letter === lesson_d_apprentissage_pre_alphabet.length) {
@@ -1526,7 +1525,7 @@ function alphabet() {
     
                                                             if(note_d_apprentissage_alphabet == 100) {
                                                                 // changerPhaseActive(index_phase_active);
-                                                                $('#continu_sur_exercice_btn').click(() => { raffraichirLaPage(); });
+                                                                $('#continu_sur_exercice_btn').click(() => { alert("Problème de raffraichissement de la page. Ligne 1528"); raffraichirLaPage(); });
                                                             }
                                                         }
                                                     }else{
@@ -2226,12 +2225,12 @@ function alphabet() {
             let note = calculerNote(data); 
             let revision_question_btn_html = (note < 100) ? 'ߌ ߖߌߖߊ߬ ߹' : 'ߌ ߞߎߟߎ߲ߖߋ߫ ߹';
 
-console.log("lesson_length");
-console.log(data.length);
-console.log("note");
-console.log(note);
-console.log("matiere");
-console.log(liste_de_matieres[1][1]);
+         console.log("lesson_length");
+         console.log(data.length);
+         console.log("note");
+         console.log(note);
+         console.log("matiere");
+         console.log(liste_de_matieres[1][1]);
         
             afficher($("#revision_dialogue_btns"));
             masquer($("#revision_dialogue_btns > div"));
@@ -2261,8 +2260,9 @@ console.log(liste_de_matieres[1][1]);
                         rendreActif($('#continu_sur_apprentissage_btn'));
                         indexer($('#continu_sur_apprentissage_btn p'));
 
-                        $('#continu_sur_apprentissage_btn').click(() => { raffraichirLaPage(); });
-                    }else{
+                        $('#continu_sur_apprentissage_btn').click(() => { alert("Problème de raffraichissement de la page. Ligne 2263"); raffraichirLaPage(); });
+                    }
+                    if(data.length === 27) {
                         masquer($('#revision_redirection_btns > div'));
                         afficherRapidement($('#syllabes_btn'));
 

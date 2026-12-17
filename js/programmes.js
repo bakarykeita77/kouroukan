@@ -96,10 +96,10 @@ $('document').ready(function() {
             $("#programme_commentaire").css("display","block");
             $("#commentaire_btn").css("display","none");
 
-        });
+        }); 
         $("#fermeture_de_commentaire").click(() => {
             $("#programme_commentaire").css("display","none");
-            $("#commentaire_btn").css("display","block");
+            $("#commentaire_btn").css("display","inline-block");
 
         });
     }

@@ -19,11 +19,11 @@ if(isset($_SESSION["id_client"])) {
             <?php require __DIR__ . '/../includes/haut-de-page.php'; ?>
             <div class="page_body">
                 <div id="programmes_container">
-                    <h1>ߒߞߏ ߘߋ߰ߟߌ ߢߍߥߟߊ </h1>
+                    <h1 id="programmes_h1">ߒߞߏ ߘߋ߰ߟߌ ߢߍߥߟߊ </h1>
+                    <span id="commentaire_btn">...</span>
                     <!-- <div id="programme_div"></div> -->
 
                     <div id="programme_body">
-                        <div id="commentaire_btn">ߢߍߥߟߊ ߢߊߝߐߟߌ</div>
                         <div id="programme_commentaire">
                             <span id="fermeture_de_commentaire">&times;</span>
                             <p>ߊ߲ ߞߊ߬ ߒߞߏ ߛߓߍߛߎ߲߫ ߞߊ߲ߡߊߛߙߋߡߊ ߘߋ߰ߟߌ ߕߟߊ߫ ߦߌߟߡߊ߫ ߛߊ߬ߓߊ߫ ߟߋ߬ ߘߌ߫ ߕߊ߲߬ߘߐ</p>

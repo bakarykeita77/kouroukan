@@ -199,7 +199,6 @@ a:focus {
     rotate: y 180deg;
 }
 .container {
-    position: fixed;
     margin: 0;
     padding: 0;
     top: 0;

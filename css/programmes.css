@@ -1,10 +1,20 @@
 
 #programmes_container {
-    position: relative;
     margin: auto;
     background-color: #fff;
     opacity: 0;
     transform: scale(0.75);
+}
+#programmes_h1, #commentaire_btn { 
+    display: inline-block; 
+    font-size: 1.75rem;
+}
+#programmes_h1 {
+    padding: 0 1rem;
+    max-width: 45rem;
+}
+#commentaire_btn {
+    cursor: pointer;
 }
 #programme_body span:not(#fermeture_de_commentaire) {
     display: inline-block;
@@ -26,13 +36,6 @@
     font-weight: bold;
     padding: 0.25rem;
     right: 95%;
-}
-#programmes_container h1 {
-    position: relative;
-    padding: 0 1rem;
-    margin: 1rem auto;
-    max-width: 45rem;
-    font-size: 1.75rem;
 }
 #programme_ul {
     position: relative;
@@ -67,19 +70,10 @@
 }
 #programme_matieres {
     border: 1px solid transparent;
-    border-top-color: #aaa;
     margin: auto;
 }
-#commentaire_btn {
-    background-color: #eee;
-    padding: 0.25rem 2rem;
-    cursor: pointer;
-}
 #programme_commentaire {
-    max-width: 40rem;
-    padding: 0.5rem 3rem;
-    margin: 1rem auto;
-    background-color: #eee;
+    padding: 1rem;
 }
 #programme_commentaire p {
     position: relative;
@@ -142,16 +136,8 @@
  }
 
 @media(orientation: portrait) {
-    #commentaire_btn, #fermeture_de_commentaire { display: block; }
-    #programme_commentaire { 
-        position: absolute;
-        display: none; 
-        height: 95%;
-        overflow: auto;
-        box-shadow: 0 0 2rem #666;
-        border-radius: 0.5rem;
-        z-index: 1;
-    }
+    #commentaire_btn, #fermeture_de_commentaire { display: inline-block; }
+    #programme_commentaire { display: none; }
     #programmes_fond { box-shadow: none; }
     #programme_ul { display: block; }
     #programme_ul li { width: 90%; }

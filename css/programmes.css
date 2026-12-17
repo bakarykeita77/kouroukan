@@ -73,7 +73,11 @@
     margin: auto;
 }
 #programme_commentaire {
-    padding: 1rem;
+    border-top: 4px solid #aaa;
+    border-bottom: 1px solid #aaa;
+    padding: 1px 1rem;
+    overflow: hidden;
+    transition: 0.2s;
 }
 #programme_commentaire p {
     position: relative;
@@ -137,14 +141,14 @@
 
 @media(orientation: portrait) {
     #commentaire_btn, #fermeture_de_commentaire { display: inline-block; }
-    #programme_commentaire { display: none; }
+    #programme_commentaire { height: 0; }
     #programmes_fond { box-shadow: none; }
     #programme_ul { display: block; }
     #programme_ul li { width: 90%; }
 }
 @media(orientation: landscape) {
     #commentaire_btn, #fermeture_de_commentaire { display: none; }
-    #programme_commentaire { display: block; }
+    #programme_commentaire { height: max-content; }
     #programmes_fond { box-shadow: 0 0 1rem #aaa; }
     #programme_ul {
         display: flex;

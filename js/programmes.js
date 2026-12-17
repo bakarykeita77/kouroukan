@@ -93,14 +93,12 @@ $('document').ready(function() {
     function afficherProgrammes() { 
         afficher($("#programmes_container")); 
         $("#commentaire_btn").click(() => {
-            $("#programme_commentaire").css("display","block");
+            $("#programme_commentaire").animate({"height":"30rem"}, 100);
             $("#commentaire_btn").css("display","none");
-
         }); 
         $("#fermeture_de_commentaire").click(() => {
-            $("#programme_commentaire").css("display","none");
+            $("#programme_commentaire").animate({"height":0}, 100);
             $("#commentaire_btn").css("display","inline-block");
-
         });
     }
     function alerteDuProgramme() {

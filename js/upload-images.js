@@ -8,7 +8,7 @@
 
  /*---------------------------------------------------------------------------------------------------------*/
     //Extraction de noms des images déja téléchargées
-   /* fetch("http://localhost:8080/kouroukan/api/image-syllabes.php?image_categorie=image2syllabes&id=4")
+    fetch("../api/image-syllabes.php?image_categorie=image2syllabes&id=4")
     .then(response => response.text())
     .then(data => alert(JSON.parse(data)))
     .catch(error => alert(error));

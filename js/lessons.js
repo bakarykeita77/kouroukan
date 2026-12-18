@@ -242,12 +242,12 @@ $('document').ready(function() {
     
                             if(datas[0].length === 0) {
                                 annulerApprentissageEnCours();
-                                location.assign('programmes.php'); 
+                                location.assign('../php/programmes.php'); 
                             }else{
                                 $('.modification_alerte').css('display','block');
                                 $('.modification_alerte span:nth-child(1)').click(() => { 
                                     annulerApprentissageEnCours();
-                                    location.assign('programmes.php'); 
+                                    location.assign('../php/programmes.php'); 
                                 });
                                 $('.modification_alerte span:nth-child(2)').click(() => { 
                                     $('.modification_alerte').css('display','none');

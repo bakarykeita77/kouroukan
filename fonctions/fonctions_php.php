@@ -1,11 +1,12 @@
 <?php 
 	
-	$server = "localhost";
-	$login = "root";
-	$pass = "";
+	$server = getenv('DB_HOST') ?: 'localhost';
+	$login = getenv('DB_USER') ?: 'root';
+	$pass = getenv('DB_PASSWORD') ?: '';
+	$db = getenv('DB_NAME') ?: 'kouroukan';
 
 	try{
-		$db = new PDO("mysql:host=$server;dbname=kouroukan;charset=utf8",$login,$pass);
+		$db = new PDO("mysql:host=$server;dbname=$db;charset=utf8",$login,$pass);
 		$db -> setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
 
 		function ajouterClient($prenom, $nom, $naissance, $sexe, $adresse, $email, $password){

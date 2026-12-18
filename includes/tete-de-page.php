@@ -72,15 +72,15 @@
 					<div id="menu_deroulant">
 						<ul>
 							<li id="home"   ><a href = "../index.php"         ><i class="fa-regular fa-house"       ></i><span>ߝߊ߲ߓߊ  </span></a></li>
-							<li id="home"   ><a href = "programmes.php"><i class="fa-solid fa-book-open"     ></i><span>ߥߟߊ߬ߘߊ </span></a></li>
-							<li id="blog"   ><a href = "blog.php"      ><i class="fa-regular fa-file-lines"  ></i><span>ߞߊ߬ߙߊ߲߬ߜߍ</span></a></li>
-							<li id="contact"><a href = "contact.php"   ><i class="fa-regular fa-address-card"></i><span>ߛߊ߲߬ߓߊ߬ߕߐ߮</span></a></li>
+							<li id="home"   ><a href = "../php/programmes.php"><i class="fa-solid fa-book-open"     ></i><span>ߥߟߊ߬ߘߊ </span></a></li>
+							<li id="blog"   ><a href = "../php/blog.php"      ><i class="fa-regular fa-file-lines"  ></i><span>ߞߊ߬ߙߊ߲߬ߜߍ</span></a></li>
+							<li id="contact"><a href = "../php/contact.php"   ><i class="fa-regular fa-address-card"></i><span>ߛߊ߲߬ߓߊ߬ߕߐ߮</span></a></li>
 						</ul>
 					</div>
 					
 					<div id="menu_non_deroulant">
 						<ul>
-							<li id="menu_board"><a href="board.php"><i class="fa-sharp fa-regular fa-keyboard"></i><span>ߥߟߊ߬ߓߊ</span></a></li>
+							<li id="menu_board"><a href="../php/board.php"><i class="fa-sharp fa-regular fa-keyboard"></i><span>ߥߟߊ߬ߓߊ</span></a></li>
 						</ul>
 					</div>
 				</div>
@@ -92,9 +92,9 @@
 				<div id = "nav">
 					<div id="menu_deroulant">
 						<ul>
-							<li id="connexion"><a href = "connexion.php"><i class="fa-solid fa-globe"></i><span>ߌ ߜߊ߲߬ߞߎ߲߬</span></a></li>
-							<li id="inscription"><a href = "inscription.php"><i class="fa-solid fa-user-plus"></i><span>ߌ ߕߐ߮ ߛߓߍ߫</span></a></li>
-							<li id="contact"><a href = "contact.php"><i class="fa-regular fa-address-card"></i><span>ߊ߲ ߠߊߛߐ߬ߘߐ߲߬</span></a></li>
+							<li id="connexion"><a href = "../php/connexion.php"><i class="fa-solid fa-globe"></i><span>ߌ ߜߊ߲߬ߞߎ߲߬</span></a></li>
+							<li id="inscription"><a href = "../php/inscription.php"><i class="fa-solid fa-user-plus"></i><span>ߌ ߕߐ߮ ߛߓߍ߫</span></a></li>
+							<li id="contact"><a href = "../php/contact.php"><i class="fa-regular fa-address-card"></i><span>ߊ߲ ߠߊߛߐ߬ߘߐ߲߬</span></a></li>
 						</ul>
 					</div>
 				</div>
@@ -131,7 +131,7 @@
 						<div class="profile_menu_body" id='profile_utilisateur_container'>
 							<div id="profile_utilisateur_image_container">
 								<img src="php/get-avatar.php?id_client=<?= $_SESSION["id_client"] ?>" alt="logo"/>
-								<div id="modifier_avatar"><a href="/kouroukan/php/upload-avatar.php">ߖߌ߬ߦߊ߬ߓߍ ߡߊߝߊ߬ߟߋ߲߬</a></div>
+								<div id="modifier_avatar"><a href="../php/upload-avatar.php">ߖߌ߬ߦߊ߬ߓߍ ߡߊߝߊ߬ߟߋ߲߬</a></div>
 							</div>
 							<div id="profile_utilisateur_renseignements">
 								<div> <span>ߕߐ߮      </span><span id="prenom"   ><?=$_SESSION['prenom'];   ?></span></div>
@@ -159,7 +159,7 @@
 							<div id="afficheur_du_resultat">ߦߊ߲߬ ߘߌ߲߯ ߞߵߊ߬ ߥߟߊߥߟߊ߫</div>
 						</div>
 						
-						<div class="profile_menu_head"><a href="php/deconnexion.php">ߌ ߜߊ߲߬ߞߎ߲߬ߣߍ߲߬ ߓߐ߫</a></div>
+						<div class="profile_menu_head"><a href="../php/deconnexion.php">ߌ ߜߊ߲߬ߞߎ߲߬ߣߍ߲߬ ߓߐ߫</a></div>
 					</div>
 				</div>
 
@@ -174,16 +174,16 @@
 					
 					<div id="menu_deroulant">
 						<ul>
-							<li id="home"   ><a href = "/kouroukan/index.php"         ><i class="fa-regular fa-house"       ></i><span>ߝߊ߲ߓߊ  </span></a></li>
-							<li id="home"   ><a href = "/kouroukan/php/programmes.php"><i class="fa-solid fa-book-open"     ></i><span>ߥߟߊ߬ߘߊ </span></a></li>
-							<li id="blog"   ><a href = "/kouroukan/php/blog.php"      ><i class="fa-regular fa-file-lines"  ></i><span>ߞߊ߬ߙߊ߲߬ߜߍ</span></a></li>
-							<li id="contact"><a href = "/kouroukan/php/contact.php"   ><i class="fa-regular fa-address-card"></i><span>ߛߊ߲߬ߓߊ߬ߕߐ߮</span></a></li>
+							<li id="home"   ><a href = "../index.php"         ><i class="fa-regular fa-house"       ></i><span>ߝߊ߲ߓߊ  </span></a></li>
+							<li id="home"   ><a href = "../php/programmes.php"><i class="fa-solid fa-book-open"     ></i><span>ߥߟߊ߬ߘߊ </span></a></li>
+							<li id="blog"   ><a href = "../php/blog.php"      ><i class="fa-regular fa-file-lines"  ></i><span>ߞߊ߬ߙߊ߲߬ߜߍ</span></a></li>
+							<li id="contact"><a href = "../php/contact.php"   ><i class="fa-regular fa-address-card"></i><span>ߛߊ߲߬ߓߊ߬ߕߐ߮</span></a></li>
 						</ul>
 					</div>
 					
 					<div id="menu_non_deroulant">
 						<ul>
-							<li id="menu_board"><a href="/kouroukan/php/board.php"><i class="fa-sharp fa-regular fa-keyboard"></i><span>ߥߟߊ߬ߓߊ</span></a></li>
+							<li id="menu_board"><a href="../php/board.php"><i class="fa-sharp fa-regular fa-keyboard"></i><span>ߥߟߊ߬ߓߊ</span></a></li>
 						</ul>
 					</div>
 				</div>
@@ -195,9 +195,9 @@
 				<div id = "nav">
 					<div id="menu_deroulant">
 						<ul>
-							<li id="connexion"><a href = "connexion.php"><i class="fa-solid fa-globe"></i><span>ߌ ߜߊ߲߬ߞߎ߲߬</span></a></li>
-							<li id="inscription"><a href = "inscription.php"><i class="fa-solid fa-user-plus"></i><span>ߌ ߕߐ߮ ߛߓߍ߫</span></a></li>
-							<li id="contact"><a href = "contact.php"><i class="fa-regular fa-address-card"></i><span>ߊ߲ ߠߊߛߐ߬ߘߐ߲߬</span></a></li>
+							<li id="connexion"><a href = "../php/connexion.php"><i class="fa-solid fa-globe"></i><span>ߌ ߜߊ߲߬ߞߎ߲߬</span></a></li>
+							<li id="inscription"><a href = "../php/inscription.php"><i class="fa-solid fa-user-plus"></i><span>ߌ ߕߐ߮ ߛߓߍ߫</span></a></li>
+							<li id="contact"><a href = "../php/contact.php"><i class="fa-regular fa-address-card"></i><span>ߊ߲ ߠߊߛߐ߬ߘߐ߲߬</span></a></li>
 						</ul>
 					</div>
 				</div>

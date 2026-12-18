@@ -10,13 +10,13 @@
 	<body>
 
 			<div id="banniere">
-				<img src="image/b.jpg" alt="logo" id="logo">
+				<img src="../images/images-de-fond/class.jpg" alt="logo" id="logo">
 				<div id='contener'>
 					<div id="recherche">
 						<input type="text" name="loupe" id="loupe"/>
 						<img  id="i" src="#"/>
 					</div>
-					<a href="../phpconnexion.php" id="connexion" target="blank">Connexion</a>
+					<a href="../php/connexion.php" id="connexion" target="blank">Connexion</a>
 					<a href="../php/inscription.php" target="blank" id="inscription">Inscription</a>
 				</div>
 				

@@ -11,8 +11,8 @@
     </head>
     <body>
                 
-        <div class="page_head"><?php require __DIR__ . '/tete-de-page.php'; ?></div>
-        <?php require __DIR__ . '/haut-de-page.php'; ?>
+        <div class="page_head"><?php require __DIR__ . '/../includes/tete-de-page.php'; ?></div>
+        <?php require __DIR__ . '/../includes/haut-de-page.php'; ?>
         <div class="cover">
             <div class="page_body" id="body_contact">
                 

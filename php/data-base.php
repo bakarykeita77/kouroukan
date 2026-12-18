@@ -131,5 +131,6 @@
     $db->exec($sql_table_image4syllabes);
     $db->exec($sql_table_images);
     
-   header("location:http://localhost:8002/?username=root&db=kouroukan"); 
-?>
+    header("Location: /?username=root&db=kouroukan");
+    exit;
+    ?>

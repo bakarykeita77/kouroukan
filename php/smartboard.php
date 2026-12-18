@@ -1,3 +1,23 @@
+
+<?php 
+	try{
+
+		$server = getenv('DB_HOST') ?: 'localhost';
+		$login = getenv('DB_USER') ?: 'root';
+		$pass = getenv('DB_PASSWORD') ?: '';
+		$db = getenv('DB_NAME') ?: 'kouroukan';
+
+		$db = new PDO("mysql:host=$serveur;dbname=$db;charset=utf8",$login,$pass);
+		$db->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
+
+		$requete = $db->prepare("SELECT * FROM dictionnaire");
+		$requete->execute();
+		$resultat = $requete->fetchall(PDO::FETCH_ASSOC);
+
+	}
+	catch(PDOException $e){echo 'Echec:' .$e->getMessage();}
+?>
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -7,28 +27,8 @@
 </head>
 <body>
 
-<!-- Dictionnaire -->	
+<!-- Dictionnaire -->
 
-<!--		<?php 
-			try{
-				$serveur = 'localhost';
-				$db = 'mon_site';
-				$login = 'root';
-				$pass = "";
-
-				$db = new PDO("mysql:host=$serveur;dbname=$db;charset=utf8",$login,$pass);
-				$db->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
-
-					$requete = $db->prepare("SELECT * FROM dictionnaire");
-					$requete->execute();
-					$resultat = $requete->fetchall(PDO::FETCH_ASSOC);
-
-			}
-			catch(PDOException $e){echo 'Echec:' .$e->getMessage();}
-		 ?>
-
-	</div>
--->	
     <?php include __DIR__ . "/dictionnaire.php"; ?>
     
 	<div id="smartboard">

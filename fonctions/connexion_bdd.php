@@ -1,9 +1,9 @@
 <?php
 
-	$server="localhost";
-	$db="mon_site";
-	$login="root";
-	$pass="";
+	$server = getenv('DB_HOST') ?: 'localhost';
+	$login = getenv('DB_USER') ?: 'root';
+	$pass = getenv('DB_PASSWORD') ?: '';
+	$db = getenv('DB_NAME') ?: 'kouroukan';
 
 	try
 	{

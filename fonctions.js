@@ -2600,7 +2600,7 @@ function resultatDeLaMatiere(matiere) {
     let lesson_en_cours = $('.notification_titre').html();
     let moyenne_d_evaluation = 1;
     let lesson_suivante = lessonSuivante(lesson_en_cours);
-    let continu_sur_l_etape_suivante = '<b id="avance"><a href="/php/programmes.php">' + lesson_suivante + '</a></b>';
+    let continu_sur_l_etape_suivante = '<b id="avance"><a href="php/programmes.php">' + lesson_suivante + '</a></b>';
 
 
     chargerResultatDeLaMatiereEntete();
@@ -3109,7 +3109,7 @@ function sendLessonDataToDB(lesson_phase, lesson_data) {
         note: note
     });
 
-    fetch("/kouroukan/php/actions.php", {
+    fetch("php/actions.php", {
         method: "POST",
         body: data_to_send
     })
@@ -3407,7 +3407,7 @@ function updateLessonData(id, lesson) {
         note: note
     });
 
-    fetch("/kouroukan/php/actions.php", {
+    fetch("php/actions.php", {
         method: "POST",
         body: data_to_send
     })

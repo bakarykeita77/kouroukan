@@ -9,10 +9,12 @@ body {
     /* font-family:Courier new, monospace; */
     font-family:'Noto Sans Nko', sans-serif;
  }
-#asides_container { margin: auto; }
+#asides_container { 
+    margin: auto; 
+}
 #asides_commentaire_container {
     margin: 1rem auto;
-    min-height: 54vh;
+    min-height: 50vh;
 }
 #asides_commentaire {
     position: absolute;

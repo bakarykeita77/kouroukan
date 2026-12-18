@@ -15,8 +15,8 @@ if(isset($_SESSION["id_client"])) {
       
         <div class="container" id="programmes_fond">
             
-            <div class="page_head"><?php require __DIR__ . '/../includes/tete-de-page.php'; ?></div>
-            <?php require __DIR__ . '/../includes/haut-de-page.php'; ?>
+            <div class="page_head">  <?php require __DIR__ . '/../includes/tete-de-page.php'; ?></div>
+            <div class="page_banner"><?php require __DIR__ . '/../includes/haut-de-page.php'; ?></div>
             <div class="page_body">
                 <div id="programmes_container">
                     <h1 id="programmes_h1">ߒߞߏ ߘߋ߰ߟߌ ߢߍߥߟߊ </h1>

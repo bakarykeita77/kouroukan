@@ -2260,7 +2260,7 @@ function alphabet() {
                         rendreActif($('#continu_sur_apprentissage_btn'));
                         indexer($('#continu_sur_apprentissage_btn p'));
 
-                        $('#continu_sur_apprentissage_btn').click(() => { alert("Problème de raffraichissement de la page. Ligne 2263"); raffraichirLaPage(); });
+                        $('#continu_sur_apprentissage_btn').click(() => { alert("Problème de raffraichissement de la page. Line 2263"); raffraichirLaPage(); });
                     }
                     if(data.length === 27) {
                         masquer($('#revision_redirection_btns > div'));

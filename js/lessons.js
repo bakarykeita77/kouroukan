@@ -219,8 +219,8 @@ $('document').ready(function() {
             }
         }
         function modificationDuChoixDApprentissage() {
-    alert(matiere_nom);
             if(matiere_nom == "ߛߓߍߛߎ߲") {
+                
                 affichageDeModificateurDeChoix();
                 modificationDuChoix();
     
@@ -234,7 +234,6 @@ $('document').ready(function() {
                     $('.pas_changer_option_btn, .changer_option_btn').click(() => { masquer($('.modificateur_de_choix_message')); });   
                 }
                 function modificationDuChoix() {
-    alert('choix');
                     modifierLeChoix();
                     annulerLeChoix();
     

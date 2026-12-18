@@ -76,6 +76,7 @@
     border-top: 4px solid #aaa;
     border-bottom: 1px solid #aaa;
     padding: 1px 1rem;
+    margin-bottom: 1rem;
     overflow: hidden;
     transition: 0.2s;
 }

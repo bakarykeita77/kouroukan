@@ -69,8 +69,8 @@ session_start();
          </div> 
       <!----------------------------------------------------------------------------------------------------->  
 
-        <div class="page_head"><?php require __DIR__ . '/../includes/tete-de-page.php'; ?></div>
-        <?php require __DIR__ . '/../includes/haut-de-page.php'; ?>
+        <div class="page_head">  <?php require __DIR__ . '/../includes/tete-de-page.php'; ?></div>
+        <div class="page_banner"><?php require __DIR__ . '/../includes/haut-de-page.php'; ?></div>
         <div class="page_body">
             <div id="reception">
                 <div id="reception_content">

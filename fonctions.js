@@ -2372,7 +2372,13 @@ function questions(tableau) {
 
 /*-------------------------------------------------------------------------------------------------------------------------------------*/
 
-function raffraichirLaPage() { location = location; }
+function raffraichirLaPage() { 
+    window.location.reload();
+    //location = location;
+    //window.location.href = window.location.href;
+    //history.go(0);
+    //window.location.replace(window.location.href);
+}
 function rappel(button) {
     attendre(100,() => { button.css('box-shadow', 'none'); });
     attendre(200,() => { button.css('box-shadow', '0 0 3rem #000'); });

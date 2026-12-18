@@ -63,7 +63,8 @@
 #redirige_sur_exercice { cursor: pointer; }
 #apprentissage_dialogue_btns { 
     font-weight: bold; 
-    background-color: #ddd; 
+    background-color: #ddd;
+    border-radius: 0.5rem;
 }
 #apprentissage_dialogue_btns > p { position: relative; }
 

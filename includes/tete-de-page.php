@@ -1,21 +1,23 @@
 <!-- Début de l'entete de la page -->
+
+<link rel="stylesheet" href="../css_fa/all.css"/>
+<link rel="stylesheet" href="../css/class.css"/>
+<link rel="stylesheet" href="../css/tete-de-page.css"/>
+<link rel="stylesheet" href="../css/resultat.css"/>
+	
+<script src="../jquery-3.3.1.js"></script>
+<script src="../fonctions.js"></script>
+<script src="../js/icones.js"></script>
+<script src="../js/caracteres.js"></script>
+	
 <?php
+    echo $_SESSION["id_client"];
 	if(file_exists("../css/tete-de-page.css")) {
 ?>
-	<link rel="stylesheet" href="../css_fa/all.css"/>
-	<link rel="stylesheet" href="../css/class.css"/>
-	<link rel="stylesheet" href="../css/tete-de-page.css"/>
-	<link rel="stylesheet" href="../css/resultat.css"/>
-	
-	<script src="../jquery-3.3.1.js"></script>
-	<script src="../fonctions.js"></script>
-	<script src="../js/icones.js"></script>
-	<script src="../js/caracteres.js"></script>
-	
 	<?php if(isset($_SESSION["id_client"])) { ?>
 		<div id="tete_de_page_container">
 			<div id="topbar">
-				<div id="logo"> <img src="get-avatar.php?id_client=<?= $_SESSION["id_client"]; ?>" alt=<?= $_SESSION["prenom"]; ?>/></div>
+				<div id="logo"> <img src="../php/get-avatar.php?id_client=<?= $_SESSION["id_client"]; ?>" alt=<?= $_SESSION["prenom"]; ?>/></div>
 				
 				<div id='profile_menu_container'>
 
@@ -27,7 +29,7 @@
 						<div class="profile_menu_head" id="profile_utilisateur_btn">Profile</div>
 						<div class="profile_menu_body" id='profile_utilisateur_container'>
 							<div id="profile_utilisateur_image_container">
-								<img src="get-avatar.php?id_client=<?= $_SESSION["id_client"] ?>" alt="logo"/>
+								<img src="../php/get-avatar.php?id_client=<?= $_SESSION["id_client"] ?>" alt="logo"/>
 								<div id="modifier_avatar"><a href="../php/upload-avatar.php">ߖߌ߬ߦߊ߬ߓߍ ߡߊߝߊ߬ߟߋ߲߬</a></div>
 							</div>
 							<div id="profile_utilisateur_renseignements">
@@ -104,21 +106,11 @@
 	
 <?php
 	}else{
-?>	
-	<link rel="stylesheet" href="../css_fa/all.css"/>
-	<link rel="stylesheet" href="../css/class.css"/>
-	<link rel="stylesheet" href="../css/tete-de-page.css"/>
-	<link rel="stylesheet" href="../css/resultat.css"/>
-
-	<script src="../jquery-3.3.1.js"></script>
-	<script src="../fonctions.js"></script>
-	<script src="../js/icones.js"></script>
-	<script src="../js/caracteres.js"></script>
-
+?>
 	<?php if(isset($_SESSION["id_client"])) { ?>
 		<div id="tete_de_page_container">
 			<div id="topbar">
-				<div id="logo"> <img src="php/get-avatar.php?id_client=<?= $_SESSION["id_client"]; ?>" alt=<?= $_SESSION["prenom"]; ?>/></div>
+				<div id="logo"> <img src="../php/get-avatar.php?id_client=<?= $_SESSION["id_client"]; ?>" alt=<?= $_SESSION["prenom"]; ?>/></div>
 				
 				<div id='profile_menu_container'>
 
@@ -130,7 +122,7 @@
 						<div class="profile_menu_head" id="profile_utilisateur_btn">Profile</div>
 						<div class="profile_menu_body" id='profile_utilisateur_container'>
 							<div id="profile_utilisateur_image_container">
-								<img src="php/get-avatar.php?id_client=<?= $_SESSION["id_client"] ?>" alt="logo"/>
+								<img src="../php/get-avatar.php?id_client=<?= $_SESSION["id_client"] ?>" alt="logo"/>
 								<div id="modifier_avatar"><a href="../php/upload-avatar.php">ߖߌ߬ߦߊ߬ߓߍ ߡߊߝߊ߬ߟߋ߲߬</a></div>
 							</div>
 							<div id="profile_utilisateur_renseignements">
@@ -174,10 +166,10 @@
 					
 					<div id="menu_deroulant">
 						<ul>
-							<li id="home"   ><a href = "../index.php"         ><i class="fa-regular fa-house"       ></i><span>ߝߊ߲ߓߊ  </span></a></li>
-							<li id="home"   ><a href = "../php/programmes.php"><i class="fa-solid fa-book-open"     ></i><span>ߥߟߊ߬ߘߊ </span></a></li>
-							<li id="blog"   ><a href = "../php/blog.php"      ><i class="fa-regular fa-file-lines"  ></i><span>ߞߊ߬ߙߊ߲߬ߜߍ</span></a></li>
-							<li id="contact"><a href = "../php/contact.php"   ><i class="fa-regular fa-address-card"></i><span>ߛߊ߲߬ߓߊ߬ߕߐ߮</span></a></li>
+							<li id="index">    <a href = "../index.php">         <i class="fa-regular fa-house">       </i><span>ߝߊ߲ߓߊ </span></a></li>
+							<li id="programme"><a href = "../php/programmes.php"><i class="fa-solid fa-book-open">     </i><span>ߥߟߊ߬ߘߊ</span></a></li>
+							<li id="blog">     <a href = "../php/blog.php">      <i class="fa-regular fa-file-lines">  </i><span>ߞߊ߬ߙߊ߲߬ߜߍ</span></a></li>
+							<li id="contact">  <a href = "../php/contact.php">   <i class="fa-regular fa-address-card"></i><span>ߛߊ߲߬ߓߊ߬ߕߐ߮</span></a></li>
 						</ul>
 					</div>
 					
@@ -209,7 +201,6 @@
 	}
 ?>
 	
-	<script src="../js/tete-de-page.js"></script>
-
+<script src="../js/tete-de-page.js"></script>
 
 <!-- Fin de l'entete de la page -->

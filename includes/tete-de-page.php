@@ -6,12 +6,12 @@
 <link rel="stylesheet" href="../css/resultat.css"/>
 	
 <script src="../jquery-3.3.1.js"></script>
-<script src="../fonctions.js"></script>
+<script src="../fonctions/fonctions.js"></script>
 <script src="../js/icones.js"></script>
 <script src="../js/caracteres.js"></script>
 	
 <?php
-    echo $_SESSION["id_client"];
+	require_once __DIR__ . "/../fonctions/fonctions.php";
 	if(file_exists("../css/tete-de-page.css")) {
 ?>
 	<?php if(isset($_SESSION["id_client"])) { ?>

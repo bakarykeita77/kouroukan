@@ -16,7 +16,7 @@
 	<link rel = "stylesheet" href = "../css/board.css"/>
     
 	<script src="../jquery-3.3.1.js"></script>
-	<script src="../fonctions.js"></script>
+	<script src="../fonctions/fonctions.js"></script>
 </head>
 <body>
     <div class="page_head"><?php require_once __DIR__ . '/../includes/tete-de-page.php'; ?></div>

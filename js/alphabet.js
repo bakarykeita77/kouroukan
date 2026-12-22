@@ -1041,8 +1041,7 @@ function alphabet() {
                                                 }
                                                 if(note_d_evaluation_pre_alphabet >= 92) {
 
-                                                    lesson_d_evaluation_pre_alphabet = actualiserLesson(lesson_d_evaluation_pre_alphabet,pre_evaluation_alphabet_partiel);
-                
+                                                    lesson_d_evaluatison_pre_alphabet = actualiserLesson(lesson_d_evaluation_pre_alphabet,pre_evaluation_alphabet_partiel);
                                                     console.log(pre_evaluation_alphabet_partiel);
                                                     console.log("Fin de pre_evaluation");
 
@@ -1065,7 +1064,7 @@ function alphabet() {
                                                                     }
                                                                 }
                                                             }
-                                                            /* Fin de recuperationdes id */
+                                                            /* Fin de recuperation des id */
                                                             
                                                             stockageDApprentissagePreAlphabet();
                                                             stockageDExercicePreAlphabet();
@@ -1077,7 +1076,6 @@ function alphabet() {
                                                                 if (note_d_apprentissage_alphabet_partiel === 100) {
                                                                     
                                                                     lesson_d_apprentissage_pre_alphabet = actualiserLesson(lesson_d_apprentissage_alphabet_du_serveur, pre_apprentissage_alphabet_partiel);
-                                                    
                                                                     if(datas[0].length == 0) {
                                                                         sendLessonDataToDB("alphabet_apprentissage", lesson_d_apprentissage_pre_alphabet);
                                                                     }
@@ -1374,7 +1372,7 @@ function alphabet() {
                         let click_counter = 0;
 
 
-                        lecturePersonnalisee('alphabet');    // Voir fonctions.js
+                        lecturePersonnalisee('alphabet');    // Voir fonctions/fonctions.js
 
                         if(lesson_d_apprentissage_alphabet.length != 0) {
                             $.each(td, function(){ $(this).css({'background-color':'rgba(85,85,85,1)', 'color':'white'}); });

@@ -7,7 +7,7 @@
 	<link rel = "stylesheet" href = "../css/inscription.css"/>
 </head>
 <body>
-	<div><?php include __DIR__ . "/../includes/tete-de-page.php"; ?></div>    
+	<div><?php require_once __DIR__ . "/../includes/tete-de-page.php"; ?></div>    
     <div class="cover">
 		<div id="inscription_container">
 
@@ -46,7 +46,7 @@
 						<label>ߜߎ߲߬ߘߎ߬ߕߐ߮</label>
 					</div>
 					<div id="button_box">
-						<input onclick="retourALaPageDAccueil()" type="submit" name="submit" id="inscription_btn" value="ߕߐ߯ߛߓߍߟߌ ߞߍ߫"/>
+						<input onclick=retourALaPageDAccueil() type="submit" name="submit" id="inscription_btn" value="ߕߐ߯ߛߓߍߟߌ ߞߍ߫"/>
 					</div>
 				</form>
 
@@ -62,7 +62,6 @@
 			</div>
 
     	</div>
-    	<script src="../note-fonctions.js"></script>
     	<script src="../js/inscription.js"></script>
     	
     	<?php

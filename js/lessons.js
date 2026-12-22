@@ -24,7 +24,6 @@ $('document').ready(function() {
     var phase_nom = "";
     var option_retenue = JSON.parse(localStorage.getItem("option_retenue"));
     
-    
     datas[matiere_index] = (datas[matiere_index] == undefined) ? [] : datas[matiere_index]; /* Pour éviter les erreurs d'undefined. */
     
     /*-------------------------------------------------------------------------------------------------------------------

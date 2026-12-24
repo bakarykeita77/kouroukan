@@ -1,3 +1,9 @@
+<?php
+    if($_SERVER['HTTP_REFERER'] == "http://localhost:8080/php/inscription.php") {
+        echo('<script> alert("ߌ ߞߎߟߎ߲ߖߋ߫. ߌ ߕߐ߮ ߓߘߊ߫ ߛߓߍ߫ ߘߋ߰ߘߋ߲ ߠߎ߬ ߛߙߍߘߍ ߘߐ߬.\n ߛߌߛߊ߲߬ ߌ ߘߌ߫ ߛߋ߫ ߞߵߌ ߜߊ߲߬ߞߎ߲߬. "); </script>'); 
+    }
+?>
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -10,7 +16,8 @@
 <body>
 	<div><?php require_once __DIR__ . "/../includes/tete-de-page.php"; ?></div>    
     <div class="cover">
-		 
+
+
         <div id="connexion_container">
 
 			<div id="connexion_note">
@@ -39,7 +46,6 @@
 					</div>
 				</form>
 			</div>
-			
 		</div>
 	</div>
 	

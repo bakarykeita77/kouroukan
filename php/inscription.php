@@ -65,8 +65,8 @@
     	<script src="../js/inscription.js"></script>
     	
     	<?php
-            if($_SERVER['HTTP_REFERER'] == "inscription.php") {
-                echo('<script> alert("ߌ ߞߎߟߎ߲ߖߋ߫. ߌ ߕߐ߮ ߓߘߊ߫ ߛߓߍ߫ ߘߋ߰ߘߋ߲ ߠߎ߬ ߛߙߍߘߍ ߘߐ߬."); </script>'); 
+            if($_SERVER['HTTP_REFERER'] == "http://localhost:8080/php/inscription.php") {
+				header("location: connexion.php");
             }
         ?>
 	</div>

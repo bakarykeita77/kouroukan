@@ -86,10 +86,15 @@
 		if($action == 'supprimer_matiere_en_cours') supprimerLesson($matiere,$id_client);
 	}
 
- /* Après récupération des données reçues, la requette correspondante est éxécutée et la redirection est faite immediatement sur la page de provenance*/
+	
+  /* Après récupération des données reçues, la requette correspondante est éxécutée et la redirection est faite immediatement sur la page de provenance*/
+	header("location: ".$_SERVER['HTTP_REFERER']);
+	/*
 	echo "<script>
+	        alert('Brav0! Action accomplie.');
 			let r = document.referrer;
 		</script>";
+	*/
 
   /*----------------------------------------------------------------------------------------------
     Les fonctions.

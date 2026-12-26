@@ -28,8 +28,7 @@ if(isset($_SESSION["id_client"])) {
                       
         <link rel="stylesheet" href="../css/apprentissage.css"/>
         <link rel="stylesheet" href="../css/exercice.css"/>
-        <link rel="stylesheet" href="../css/evaluation.css"/>
-
+        <link rel="stylesheet" href="../css/evaluation.css"/>       
     </head>
 
     <body>

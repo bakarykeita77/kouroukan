@@ -119,8 +119,7 @@ $('document').ready(function() {
     
             let option_du_serveur = optionDuServeur();  
             let option_retenue = JSON.parse(localStorage.getItem('option_retenue'));
-alert("Option serveur: "+option_du_serveur);    
-alert("Option local: "+option_retenue);    
+            
             option_retenue = (option_retenue == null) ? option_du_serveur : option_retenue;
             localStorage.setItem('option_retenue',JSON.stringify(option_retenue));     
             let option_lien = optionLien(option_retenue);

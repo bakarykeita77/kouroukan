@@ -220,223 +220,8 @@ function alphabet() {
                     }
                 }
                 function apprendrePreAlphabet() {
-
-                    rappelDuCercleActif();
-                    $('#cercles_des_partis_cadre span').click(function() {
-                        
-                        cercle_actif = $(this);
-                        cercle_index = $(this).index();
-                        rang = cercle_actif.text();
-                
-                        if(cercle_actif.attr('class') == 'cercle shadow actif') {
-    
-                            preparerPreAlphabet();
-                            dispenserPreAlphabet();
-        
-                            function preparerPreAlphabet() {
-                                
-                                selectionDeLaLigneActive();
-                                styleDeLaLigneActive();
-                                traductionDeLaLigneActive();
-                                afficherApprentissageProgressBar();
-                                notificationDePreApprentissage(); 
-
-                                les_lettres_actives = lesLettresActives(); 
-                                clickable_td = (lesson_d_apprentissage_pre_alphabet == null) ? les_lettres_actives : lettres_apprises.concat(les_lettres_actives);
-                                sessionStorage.setItem('clickable_td', JSON.stringify(clickable_td));
-
-                                initialiserPreApprentissageData();
-
-                                function selectionDeLaLigneActive() {
-                                    $('#tr_actif .pre_apprentissage_tr').unwrap();
-                                    $('#traducteur').remove();
-                                    $('.pre_apprentissage_tr:nth-child('+alphabet_tr_index+')').wrap('<div id="tr_actif"></div>');
-                                }
-                                function styleDeLaLigneActive() {
-                                    tdStyle();
-                                    $('#tr_actif .pre_apprentissage_td').css({'background-color':'#555', 'color':'yellow'});
-                                    if(alphabet_tr_index == 4) { $('#tr_actif .pre_apprentissage_td:last-child').css({'background-color':'transparent'}); }
-                                }
-                                function traductionDeLaLigneActive() {
-                                    $('#tr_actif .pre_apprentissage_tr').append('<div id="traducteur"> \
-                                        <div id="manche_traducteur">&#8230</div> \
-                                        <div id="rows"></div> \
-                                    </div>');
-
-                                    var traducteur_html = traducteurHtml();
-
-                                    $('#manche_traducteur').click(()=>{
-                                        let traducteur_height = ($('#traducteur').height() == 16) ? 128 : 16;
-                                        $('#traducteur').animate({'height':traducteur_height+'px'}, 100);
-                                        $('#rows').html(traducteur_html);
-                                    });
-
-                                    function traducteurHtml() {
-                                        var th ='';
-
-                                        if(alphabet_tr_index == 1) {
-                                            th += '<div class="traducteur_tr">';
-                                                for(var i=0; i<7; i++) { th += '<span class="pre_td">'+alphabet_nko[1][i]+'</span>'; }
-                                            th += '</div>';
-                                            // th += '<div class="traducteur_tr">';
-                                            //     for(var i=0; i<7; i++) { th += '<span class="pre_td">'+alphabet_nko[2][i]+'</span>'; }
-                                            // th += '</div>';
-                                        }
-                                        if(alphabet_tr_index == 2) {
-                                            th += '<div class="traducteur_tr">';
-                                                for(var j=7; j<14; j++) { th += '<span class="pre_td">'+alphabet_nko[1][j]+'</span>'; }
-                                            th += '</div>';
-                                            // th += '<div class="traducteur_tr">';
-                                            //     for(var j=7; j<14; j++) { th += '<span class="pre_td">'+alphabet_nko[2][j]+'</span>'; }
-                                            // th += '</div>';
-                                        }
-                                        if(alphabet_tr_index == 3) {
-                                            th += '<div class="traducteur_tr">';
-                                                for(var k=14; k<21; k++) { th += '<span class="pre_td">'+alphabet_nko[1][k]+'</span>'; }
-                                            th += '</div>';
-                                            // th += '<div class="traducteur_tr">';
-                                            //     for(var k=14; k<21; k++) { th += '<span class="pre_td">'+alphabet_nko[2][k]+'</span>'; }
-                                            // th += '</div>';
-                                        }
-                                        if(alphabet_tr_index == 4) {
-                                            th += '<div class="traducteur_tr">';
-                                                for(var l=21; l<28; l++) { th += '<span class="pre_td">'+alphabet_nko[1][l]+'</span>'; }
-                                            th += '</div>';
-                                            // th += '<div class="traducteur_tr">';
-                                            //     for(var l=21; l<28; l++) { th += '<span class="pre_td">'+alphabet_nko[2][l]+'</span>'; }
-                                            // th += '</div>';
-                                        }
-
-                                        return th;
-                                    }
-                                }
-                                function afficherApprentissageProgressBar() {
-                                    afficher($('#apprentissage_progress_bar'));
-                                }
-                                function lesLettresActives() {
-                                    var la = [];
-                                    for(var i=0; i<$('#tr_actif .pre_apprentissage_td').length; i++) {
-                                        let n = i+1;
-                                        let td_value = $('#tr_actif .pre_apprentissage_td:nth-child('+n+')').html();
-                                        if(td_value != '') { la.push(td_value); }
-                                    }
-                                    return la;
-                                }
-                                function initialiserPreApprentissageData() {
-                                    viderLeTableau(pre_apprentissage_alphabet_partiel);
-                                    for(let i=0; i<les_lettres_actives.length; i++) pre_apprentissage_alphabet_partiel.push([les_lettres_actives[i], 0, 0]);
-                                }
-                                function notificationDePreApprentissage() {
-                                    masquerNotification();
-                                    attendre(500,() => {
-                                        ecrire('notification_corps','ߛߓߍߘߋ߲߫ ߟߊ߲ߞߣߍߡߊߣߍ߲ ߠߎ߬ ߘߏߣߍ߲߫ ߘߏߣߍ߲߫ ߘߋ߲߯ ߤߊ߲߯ ߊ߬ߟߎ߬ ߦߋ߫ ߕߏ߫ ߌ ߞߣߐ߫. ');
-                                    });   
-                                }
-                            }
-                            function dispenserPreAlphabet() {
-
-                                if((cercle_index+1)*les_lettres_actives.length === lesson_d_apprentissage_alphabet_du_serveur.length) console.log("Cet apprrentissage pre_alphabet partiel est déjà fait");
-                                
-                                console.log("Début d'apprentissage");
-
-                                let apprentissage_width = 0;
-                                let clicks_counter = 0;
-                                let clicked_td_length = 0;
-                                let global_clicks_counter = 1;
-                                
-                                total_yellow_letter = ($('#tr_actif').index() === 3) ? 6 : $('#tr_actif span').length;
-                                $.each($('.pre_apprentissage_td, .table_parlante td'), function() {
-                                    
-                                    let td_actif = $(this);
-                                    let td_click_counter = 1;
-                                    
-                                    td_actif.click(()=>{
-                                        if(lesson_d_apprentissage_pre_alphabet.length < 27) {
-
-                                            let clicked_td = $(this);
-                                            let clicked_letter = $(this).text();
-                                            let td_index = $(this).index();
-                                            let td_click_count = td_click_counter++;
-
-                                            click_count = clicks_counter++;
-
-                                            if(clickable_td.includes(clicked_letter)) {
-                                                
-                                                lire('alphabet',clicked_letter);
-                                                masquerNotificationDApprentissagePreAlphabet();
-
-                                                if(les_lettres_actives.includes(clicked_letter)) {
-                                                    
-                                                    styleDesTdDeLaLigneActive();
-                                                    enregistrerPreApprendreAlphabet();
-                                                    progressBarPreApprendreAlphabet();
-                                                    finDePreApprendreAlphabet(); 
-                                    
-                                                    function styleDesTdDeLaLigneActive() {
-                                                        if(td_click_count == quantite_normale_de_click) { 
-                                                            td_actif.css('background-color','transparent'); 
-                                                            clicked_td_length++;
-                                                        } 
-                                                    }
-                                                    function enregistrerPreApprendreAlphabet() {
-                                                        let point = (td_click_count >= quantite_normale_de_click) ? 1 : 0;
-                                                        pre_apprentissage_alphabet_partiel.splice(td_index,1,[clicked_letter,td_click_count,point]);
-                                                    }
-                                                    function progressBarPreApprendreAlphabet() {
-                                                        if(td_click_count <= quantite_normale_de_click) {
-                                                            if(td_actif.css("background-color") == "rgb(85, 85, 85)") {    
-                                                                
-                                                                let clicked_td_length = quantite_normale_de_click*les_lettres_actives.length;
-                                                                let diagramm_unity = 100/clicked_td_length;
-                                                                let global_clicks_count = global_clicks_counter++;
-
-                                                                apprentissage_width = global_clicks_count*diagramm_unity;
-                                                                $('#apprentissage_progress_bar .progress_bonne_reponse_bar').css('width', apprentissage_width+'%');
-                                                            
-                                                            //Initialiser la barre de progression
-                                                                if(global_clicks_count/quantite_normale_de_click == les_lettres_actives.length) { 
-                                                                    attendre(400,() => {
-                                                                        td_click_counter = 0;
-                                                                        td_click_count = 0;
-                                                                        apprentissage_width = 0;
-                                                                        global_clicks_counter = 1;
-                                                                    });
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                    function finDePreApprendreAlphabet() {
-                                                        if(clicked_td_length === total_yellow_letter*quantite_normale_de_click) {
-                                        console.log(pre_apprentissage_alphabet_partiel);
-                                        console.log("Fin d'apprentissage");
-            
-                                                            if(td_actif.css("background-color") == "rgb(85, 85, 85)") {
-                                                                notificationDeFinDApprentissagePreAlphabet();
-                                                                afficherBoutonDExercice();
-                                                                exercicePreAlphabet();
-
-                                                                function notificationDeFinDApprentissagePreAlphabet() {
-                                                                    ecris("apprentissage_notification_corps","\
-                                                                    "+felicitation()+" ߣߌ߫ ߟߊ߲ߞߣߍߡߊߣߍ߲ ߠߎ߬ ߓߘߊ߫ ߟߐ߲߫ ߌ ߓߟߏ߫߸ ߢߊ߯ߡߌߟߊ߲ ߞߘߎ ߘߌ߲߯ ߘߎ߭ߡߊ߬ (ߓߌ߬ߢߍ߬ ߓߊ߯ߡߊ ߝߟߍ߫߹) ߞߊ߬ ߘߋ߲߬ߣߍ߲߬ ߞߎߘߊ ߟߎ߬ ߢߊ߯ߡߌ߲߫ ߡߊ߬ߞߟߏ߬ߟߌ ߞߊ߲ߡߊ߬. <br>ߣߵߊ߬ߟߎ߫ ߘߏ߲߬ ߡߊ߫ ߓߊ߲߫ ߟߐ߲߫ ߠߴߌ ߓߟߏ߫߸ ߒ߬ߓ،ߊ߬ߟߎ߫ ߘߋ߰ߟߌ ߥߴߊ߬ ߡߊ߬߸ ߤߊ߲߯ ߊ߬ߟߎ߬ ߦߋ߫ ߕߏ߫ ߌ ߞߣߐ߫.\
-                                                                    "); 
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                                
-                                                function masquerNotificationDApprentissagePreAlphabet() {
-                                                    if(clicked_td.css("background-color") == "rgb(85, 85, 85)") if(clicked_td_length === 0) { { 
-                                                        attendre(500,() => { masquerNotification(); }); 
-                                                    }}
-                                                }
-                                            } 
-                                        }
-                                    }); 
-                                });
-                            }
-                        }
-                    });
+                    
+                 /*Si la lesson d'apprentissage pre_alphabet est déjà faite, l'élève ne peut que lire seulement */
                     if(lesson_d_apprentissage_pre_alphabet.length === 27) {
                         if(datas.length != 0) {
                             lectureSimpleDeLAlphabet();
@@ -461,6 +246,222 @@ function alphabet() {
                             }
                         }
                         $('.pre_apprentissage_td').click(function() { lire('alphabet',$(this).text()); });
+                    }                    
+                 /*Dans le cas contraire */
+                    if(lesson_d_apprentissage_pre_alphabet.length < 27) {
+                        rappelDuCercleActif();
+                        $('#cercles_des_partis_cadre span').click(function() {
+                            
+                            cercle_actif = $(this);
+                            cercle_index = $(this).index();
+                            rang = cercle_actif.text();
+                    
+                            if(cercle_actif.attr('class') == 'cercle shadow actif') {
+        
+                                preparerPreAlphabet();
+                                dispenserPreAlphabet();
+            
+                                function preparerPreAlphabet() {
+                                    
+                                    selectionDeLaLigneActive();
+                                    styleDeLaLigneActive();
+                                    traductionDeLaLigneActive();
+                                    afficherApprentissageProgressBar();
+                                    notificationDePreApprentissage(); 
+    
+                                    les_lettres_actives = lesLettresActives(); 
+                                    clickable_td = (lesson_d_apprentissage_pre_alphabet == null) ? les_lettres_actives : lettres_apprises.concat(les_lettres_actives);
+                                    sessionStorage.setItem('clickable_td', JSON.stringify(clickable_td));
+    
+                                    initialiserPreApprentissageData();
+    
+                                    function selectionDeLaLigneActive() {
+                                        $('#tr_actif .pre_apprentissage_tr').unwrap();
+                                        $('#traducteur').remove();
+                                        $('.pre_apprentissage_tr:nth-child('+alphabet_tr_index+')').wrap('<div id="tr_actif"></div>');
+                                    }
+                                    function styleDeLaLigneActive() {
+                                        tdStyle();
+                                        $('#tr_actif .pre_apprentissage_td').css({'background-color':'#555', 'color':'yellow'});
+                                        if(alphabet_tr_index == 4) { $('#tr_actif .pre_apprentissage_td:last-child').css({'background-color':'transparent'}); }
+                                    }
+                                    function traductionDeLaLigneActive() {
+                                        $('#tr_actif .pre_apprentissage_tr').append('<div id="traducteur"> \
+                                            <div id="manche_traducteur">&#8230</div> \
+                                            <div id="rows"></div> \
+                                        </div>');
+    
+                                        var traducteur_html = traducteurHtml();
+    
+                                        $('#manche_traducteur').click(()=>{
+                                            let traducteur_height = ($('#traducteur').height() == 16) ? 128 : 16;
+                                            $('#traducteur').animate({'height':traducteur_height+'px'}, 100);
+                                            $('#rows').html(traducteur_html);
+                                        });
+    
+                                        function traducteurHtml() {
+                                            var th ='';
+    
+                                            if(alphabet_tr_index == 1) {
+                                                th += '<div class="traducteur_tr">';
+                                                    for(var i=0; i<7; i++) { th += '<span class="pre_td">'+alphabet_nko[1][i]+'</span>'; }
+                                                th += '</div>';
+                                                // th += '<div class="traducteur_tr">';
+                                                //     for(var i=0; i<7; i++) { th += '<span class="pre_td">'+alphabet_nko[2][i]+'</span>'; }
+                                                // th += '</div>';
+                                            }
+                                            if(alphabet_tr_index == 2) {
+                                                th += '<div class="traducteur_tr">';
+                                                    for(var j=7; j<14; j++) { th += '<span class="pre_td">'+alphabet_nko[1][j]+'</span>'; }
+                                                th += '</div>';
+                                                // th += '<div class="traducteur_tr">';
+                                                //     for(var j=7; j<14; j++) { th += '<span class="pre_td">'+alphabet_nko[2][j]+'</span>'; }
+                                                // th += '</div>';
+                                            }
+                                            if(alphabet_tr_index == 3) {
+                                                th += '<div class="traducteur_tr">';
+                                                    for(var k=14; k<21; k++) { th += '<span class="pre_td">'+alphabet_nko[1][k]+'</span>'; }
+                                                th += '</div>';
+                                                // th += '<div class="traducteur_tr">';
+                                                //     for(var k=14; k<21; k++) { th += '<span class="pre_td">'+alphabet_nko[2][k]+'</span>'; }
+                                                // th += '</div>';
+                                            }
+                                            if(alphabet_tr_index == 4) {
+                                                th += '<div class="traducteur_tr">';
+                                                    for(var l=21; l<28; l++) { th += '<span class="pre_td">'+alphabet_nko[1][l]+'</span>'; }
+                                                th += '</div>';
+                                                // th += '<div class="traducteur_tr">';
+                                                //     for(var l=21; l<28; l++) { th += '<span class="pre_td">'+alphabet_nko[2][l]+'</span>'; }
+                                                // th += '</div>';
+                                            }
+    
+                                            return th;
+                                        }
+                                    }
+                                    function afficherApprentissageProgressBar() {
+                                        afficher($('#apprentissage_progress_bar'));
+                                    }
+                                    function lesLettresActives() {
+                                        var la = [];
+                                        for(var i=0; i<$('#tr_actif .pre_apprentissage_td').length; i++) {
+                                            let n = i+1;
+                                            let td_value = $('#tr_actif .pre_apprentissage_td:nth-child('+n+')').html();
+                                            if(td_value != '') { la.push(td_value); }
+                                        }
+                                        return la;
+                                    }
+                                    function initialiserPreApprentissageData() {
+                                        viderLeTableau(pre_apprentissage_alphabet_partiel);
+                                        for(let i=0; i<les_lettres_actives.length; i++) pre_apprentissage_alphabet_partiel.push([les_lettres_actives[i], 0, 0]);
+                                    }
+                                    function notificationDePreApprentissage() {
+                                        masquerNotification();
+                                        attendre(500,() => {
+                                            ecrire('notification_corps','ߛߓߍߘߋ߲߫ ߟߊ߲ߞߣߍߡߊߣߍ߲ ߠߎ߬ ߘߏߣߍ߲߫ ߘߏߣߍ߲߫ ߘߋ߲߯ ߤߊ߲߯ ߊ߬ߟߎ߬ ߦߋ߫ ߕߏ߫ ߌ ߞߣߐ߫. ');
+                                        });   
+                                    }
+                                }
+                                function dispenserPreAlphabet() {
+    
+                                    if((cercle_index+1)*les_lettres_actives.length === lesson_d_apprentissage_alphabet_du_serveur.length) console.log("Cet apprrentissage pre_alphabet partiel est déjà fait");
+                                    
+                                    console.log("Début d'apprentissage");
+    
+                                    let apprentissage_width = 0;
+                                    let clicks_counter = 0;
+                                    let clicked_td_length = 0;
+                                    let global_clicks_counter = 1;
+                                    
+                                    total_yellow_letter = ($('#tr_actif').index() === 3) ? 6 : $('#tr_actif span').length;
+                                    $.each($('.pre_apprentissage_td, .table_parlante td'), function() {
+                                        
+                                        let td_actif = $(this);
+                                        let td_click_counter = 1;
+                                        
+                                        td_actif.click(()=>{
+                                            if(lesson_d_apprentissage_pre_alphabet.length < 27) {
+    
+                                                let clicked_td = $(this);
+                                                let clicked_letter = $(this).text();
+                                                let td_index = $(this).index();
+                                                let td_click_count = td_click_counter++;
+    
+                                                click_count = clicks_counter++;
+    
+                                                if(clickable_td.includes(clicked_letter)) {
+                                                    
+                                                    lire('alphabet',clicked_letter);
+                                                    masquerNotificationDApprentissagePreAlphabet();
+    
+                                                    if(les_lettres_actives.includes(clicked_letter)) {
+                                                        
+                                                        styleDesTdDeLaLigneActive();
+                                                        enregistrerPreApprendreAlphabet();
+                                                        progressBarPreApprendreAlphabet();
+                                                        finDePreApprendreAlphabet(); 
+                                        
+                                                        function styleDesTdDeLaLigneActive() {
+                                                            if(td_click_count == quantite_normale_de_click) { 
+                                                                td_actif.css('background-color','transparent'); 
+                                                                clicked_td_length++;
+                                                            } 
+                                                        }
+                                                        function enregistrerPreApprendreAlphabet() {
+                                                            let point = (td_click_count >= quantite_normale_de_click) ? 1 : 0;
+                                                            pre_apprentissage_alphabet_partiel.splice(td_index,1,[clicked_letter,td_click_count,point]);
+                                                        }
+                                                        function progressBarPreApprendreAlphabet() {
+                                                            if(td_click_count <= quantite_normale_de_click) {
+                                                                if(td_actif.css("background-color") == "rgb(85, 85, 85)") {    
+                                                                    
+                                                                    let clicked_td_length = quantite_normale_de_click*les_lettres_actives.length;
+                                                                    let diagramm_unity = 100/clicked_td_length;
+                                                                    let global_clicks_count = global_clicks_counter++;
+    
+                                                                    apprentissage_width = global_clicks_count*diagramm_unity;
+                                                                    $('#apprentissage_progress_bar .progress_bonne_reponse_bar').css('width', apprentissage_width+'%');
+                                                                
+                                                                //Initialiser la barre de progression
+                                                                    if(global_clicks_count/quantite_normale_de_click == les_lettres_actives.length) { 
+                                                                        attendre(400,() => {
+                                                                            td_click_counter = 0;
+                                                                            td_click_count = 0;
+                                                                            apprentissage_width = 0;
+                                                                            global_clicks_counter = 1;
+                                                                        });
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                        function finDePreApprendreAlphabet() {
+                                                            if(clicked_td_length === total_yellow_letter*quantite_normale_de_click) {
+                                                                if(td_actif.css("background-color") == "rgb(85, 85, 85)") {
+                                                                    notificationDeFinDApprentissagePreAlphabet();
+                                                                    afficherBoutonDExercice();
+                                                                    exercicePreAlphabet();
+    
+                                                                    function notificationDeFinDApprentissagePreAlphabet() {
+                                                                        ecris("apprentissage_notification_corps","\
+                                                                        "+felicitation()+" ߣߌ߫ ߟߊ߲ߞߣߍߡߊߣߍ߲ ߠߎ߬ ߓߘߊ߫ ߟߐ߲߫ ߌ ߓߟߏ߫߸ ߢߊ߯ߡߌߟߊ߲ ߞߘߎ ߘߌ߲߯ ߘߎ߭ߡߊ߬ (ߓߌ߬ߢߍ߬ ߓߊ߯ߡߊ ߝߟߍ߫߹) ߞߊ߬ ߘߋ߲߬ߣߍ߲߬ ߞߎߘߊ ߟߎ߬ ߢߊ߯ߡߌ߲߫ ߡߊ߬ߞߟߏ߬ߟߌ ߞߊ߲ߡߊ߬. <br>ߣߵߊ߬ߟߎ߫ ߘߏ߲߬ ߡߊ߫ ߓߊ߲߫ ߟߐ߲߫ ߠߴߌ ߓߟߏ߫߸ ߒ߬ߓ،ߊ߬ߟߎ߫ ߘߋ߰ߟߌ ߥߴߊ߬ ߡߊ߬߸ ߤߊ߲߯ ߊ߬ߟߎ߬ ߦߋ߫ ߕߏ߫ ߌ ߞߣߐ߫.\
+                                                                        "); 
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                    
+                                                    function masquerNotificationDApprentissagePreAlphabet() {
+                                                        if(clicked_td.css("background-color") == "rgb(85, 85, 85)") if(clicked_td_length === 0) { { 
+                                                            attendre(500,() => { masquerNotification(); }); 
+                                                        }}
+                                                    }
+                                                } 
+                                            }
+                                        }); 
+                                    });
+                                }
+                            }
+                        });
                     }
 
                     function rappelDuCercleActif() {
@@ -992,9 +993,9 @@ function alphabet() {
                                             $('#revision_correction_btn').unbind('click');
                             
                                             note_d_evaluation_pre_alphabet = calculerNote(pre_evaluation_alphabet_partiel);
-                                            redirectionDEvaluationPreAlphabet(pre_evaluation_alphabet_partiel); 
                                             stockerEvaluationPreAlphabet();
                                             notificationDeFinDEvaluationPreAlphabet();
+                                            redirectionDEvaluationPreAlphabet(pre_evaluation_alphabet_partiel); 
 
                                             attendre(200,() => { fermerPreEvaluer(); });
                                             resultatGeneralDAlphabet(); 
@@ -1076,6 +1077,7 @@ function alphabet() {
                                                                 if (note_d_apprentissage_alphabet_partiel === 100) {
                                                                     
                                                                     lesson_d_apprentissage_pre_alphabet = actualiserLesson(lesson_d_apprentissage_alphabet_du_serveur, pre_apprentissage_alphabet_partiel);
+                                                                    
                                                                     if(datas[0].length == 0) {
                                                                         sendLessonDataToDB("alphabet_apprentissage", lesson_d_apprentissage_pre_alphabet);
                                                                     }
@@ -1523,7 +1525,7 @@ function alphabet() {
     
                                                             if(note_d_apprentissage_alphabet == 100) {
                                                                 // changerPhaseActive(index_phase_active);
-                                                                $('#continu_sur_exercice_btn').click(() => { alert("Problème de raffraichissement de la page. Ligne 1528"); raffraichirLaPage(); });
+                                                                $('#continu_sur_exercice_btn').click(() => { raffraichirLaPage(); });
                                                             }
                                                         }
                                                     }else{

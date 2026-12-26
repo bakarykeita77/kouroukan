@@ -24,6 +24,7 @@
                 $requette->bindValue(':image',$image,PDO::PARAM_STR);
                 
                 $requette->execute();
+                header("location:accueil.php");
             }else{
                 echo('Selectionner une image');
             }

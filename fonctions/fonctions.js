@@ -3111,7 +3111,7 @@ function sendLessonDataToDB(lesson_phase, lesson_data) {
     var phase = lesson_phase;
     var lesson = JSON.stringify(lesson_data);
     var note = pourcentagePoint(lesson_data);
-    
+
     const data_to_send = new URLSearchParams({
         id_client: id_client,
         matiere: matiere,
@@ -3121,7 +3121,7 @@ function sendLessonDataToDB(lesson_phase, lesson_data) {
         note: note
     });
     
-    fetch("php/actions.php", {
+    fetch("../php/actions.php", {
         method: "POST",
         body: data_to_send
     })
@@ -3419,7 +3419,7 @@ function updateLessonData(id, lesson) {
         note: note
     });
 
-    fetch("php/actions.php", {
+    fetch("../php/actions.php", {
         method: "POST",
         body: data_to_send
     })

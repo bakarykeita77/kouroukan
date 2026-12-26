@@ -1,5 +1,5 @@
 <?php
-    include __DIR__ . '/connexionToDB.php';
+    include __DIR__ . '/../includes/connexionToDB.php';
     global $db;
     
     $id_client = $_GET['id_client'];
@@ -9,4 +9,4 @@
     $requette->execute();
     $avatar = $requette->fetchAll();
     
-    echo $avatar[0]['image'];
+    echo $avatar[count($avatar) - 1]['image'];

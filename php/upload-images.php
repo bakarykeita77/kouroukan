@@ -45,6 +45,9 @@
                 $requette->bindValue(':image',$image,PDO::PARAM_STR);
                 
                 $requette->execute();
+                <?php
+                
+        header("location:connexion.php?error=no_conncted_to_change_avatar");
             }
         }
     }else {

@@ -7,13 +7,13 @@
 		$pass = getenv('DB_PASSWORD') ?: '';
 		$db = getenv('DB_NAME') ?: 'kouroukan';
 
-		$db = new PDO("mysql:host=$serveur;dbname=$db;charset=utf8",$login,$pass);
+		$db = new PDO("mysql:host=$server;dbname=$db;charset=utf8",$login,$pass);
 		$db->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
-
+      /*
 		$requete = $db->prepare("SELECT * FROM dictionnaire");
 		$requete->execute();
 		$resultat = $requete->fetchall(PDO::FETCH_ASSOC);
-
+     */
 	}
 	catch(PDOException $e){echo 'Echec:' .$e->getMessage();}
 ?>

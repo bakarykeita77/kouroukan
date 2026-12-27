@@ -1,4 +1,7 @@
-<?php session_start(); ?>
+<?php 
+    session_start(); 
+    if(!empty($_SESSION["id_client"])) { header("location: php/accueil.php"); }
+?>
 <!DOCTYPE html>
 <html lang="nqo">
 

@@ -366,6 +366,7 @@ function afficherRevision() {
 }
 function afficherTesteContainer() { $('#teste_container').css({ 'top': '-6.25rem' }); }
 function aggrandir_caractere_de(element) { element.css('font-size', '+=32px'); }
+function allerALaPageDuProgramme() { window.location.href="../php/programmes.php"; }
 function appetir_caractere_de(element) { element.css('font-size', '-=32px'); }
 function approuver(bonne_reponse) {
     $.each($('.table_parlante td, .table_muette td'), function () {
@@ -3051,7 +3052,7 @@ function retirerLeCaractere(caracteres_selectionnees, caractere) {
     let caractere_index = caracteres_selectionnees.indexOf(caractere);
     if (caractere_index != -1) { caracteres_selectionnees.splice(caractere_index, 1); }
 }
-function retourALaPageDAccueil() { window.location.replace("/kouroukan/index.php"); }
+function retourALaPageDAccueil() { window.location.replace("../index.php"); }
 function reverseIntNko(nombre_a_convertir) {
     var nombre_converti = [];
 

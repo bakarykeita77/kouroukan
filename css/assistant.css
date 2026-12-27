@@ -2,7 +2,7 @@
 #assistant {
 	direction: rtl;
 	position: absolute;
-	top: 6rem;
+	top: 5vh;
 	left: 20vw;
 	border-radius: 0.5rem;
 	color: yellow;

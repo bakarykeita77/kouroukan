@@ -28,10 +28,6 @@
 	    $preps = array(
 		    "ߘߊ߫",  "ߟߊ߫"
 	    );
-	    
-	    
-	    
-	    
     ?>
     
 	<table class="dictionnaire" id="table_noms">

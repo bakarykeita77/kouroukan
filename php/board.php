@@ -25,8 +25,7 @@
         <div id="board_entete">
             <div id="entete_menu">
                 <div id="board_menu_icone"><span id="">&#9776;</span></div>
-                <div>
-                    <span id="play">&#9664;</span>
+                <span id="play">&#9664;</span>
                     <span id="pause">&#9868;</span>
                 </div>
                 <div id="board_menu_deroulant">
@@ -42,7 +41,7 @@
     	<?php include __DIR__ . "/parametres_tableau.php"; ?>
     	<?php include __DIR__ . "/assistant.php"; ?>
     	<?php include __DIR__ . "/memoire.php"; ?>
-    	<?php include __DIR__ . "/smartboard.php";?>
+    	<?php include __DIR__ . "/smartboard.php"; ?>
     </div>
     <?php include __DIR__ . "/../fonctions/fonctions_tableau.php"; ?>
     

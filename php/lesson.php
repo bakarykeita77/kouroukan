@@ -33,7 +33,7 @@ if(isset($_SESSION["id_client"])) {
 
     <body>
         <div class="container">
-            <div class="page_head"><?php require __DIR__ . '/../includes/tete-de-page.php'; ?></div>
+            <div class="page_head"><?php require_once __DIR__ . '/../includes/tete-de-page.php'; ?></div>
             <div class="page_body">
              <!--Direction-------------------------------------------------------------------------------------------------------------------------->
                 <div class="direction">
@@ -64,7 +64,7 @@ if(isset($_SESSION["id_client"])) {
                 <div class="salle_de_classe">
                     
                  <!--Fermetre du cours--------------------------------------------------------------------------------------------------------------->
-                    <span class="fermeture" id="">&times;</span>
+                    <span class="fermeture" onclick=allerALaPageDuProgramme()>&times;</span>
                  
                  <!--Modification alerte------------------------------------------------------------------------------------------------------------->
                     <div class="modification_alerte">

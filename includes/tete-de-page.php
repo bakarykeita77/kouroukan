@@ -64,7 +64,7 @@
 
 				<div id="profile_resultat">
 					<div id="profile_resultat_container">
-						<?php include __DIR__ . "/resultat.php"; ?>
+						<?php include __DIR__ . "/../php/resultat.php"; ?>
 					</div>
 				</div>
 

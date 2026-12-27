@@ -3,9 +3,7 @@
     <head>
     	<title>assistant</title>
     	<meta charset = "utf-8">
-    	<style>
-    	<?php include __DIR__ . "/../css/assistant.css"; ?>
-    	</style>
+		<link rel = "stylesheet" href = "../css/assistant.css"/>
     </head>
     
     <body>

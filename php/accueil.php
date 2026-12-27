@@ -1,7 +1,7 @@
 <?php
 session_start();
-// if($_POST['submit']){
-/* Reception des donnees envoyes de form de connexion */
+ if($_POST['submit']){
+ /* Reception des donnees envoyes de form de connexion */
     $client_email = isset($_POST['client_email']) ? $_POST['client_email'] : '';
     $client_pass = isset($_POST['client_pass']) ? $_POST['client_pass'] : '';
       
@@ -17,7 +17,7 @@ session_start();
         $requette->execute(array($client_email));
         $client = $requette->fetchAll();
         
-      //Si lesdonnées  sont absentes, le client est redirigé sur la page de provenance (connexion.php).
+      //Si les données sont absentes, le client est redirigé sur la page de provenance (connexion.php).
         if(empty($client)) { header("location:".$_SERVER['HTTP_REFERER']); }
 
       //Si les données sont presentes, mais les mots de passesne correspondent pas, le client est redirigé sur la page de provenance.
@@ -36,7 +36,7 @@ session_start();
       /*---------------------------------------------------------------------------------------------------*/
         
     }else{ $warning = "Veuillez remplir tous les champs !"; }  
-// }
+ }
 ?>
 
 <!DOCTYPE html>

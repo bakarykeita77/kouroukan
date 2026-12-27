@@ -1154,6 +1154,7 @@ function alphabet() {
                                                     if(lesson_d_evaluation_pre_alphabet.length === 27) {
                                                         ecris('revision_notification_corps', notification_2);
                                                         console.log("Fin de la leçon d'alphabet");
+                                                        alert("Fin de la leçon d'alphabet");
                                                     }
 
                                                     rappelDeBoutonDApprentissage();
@@ -1166,7 +1167,7 @@ function alphabet() {
                                                     }
                                                 }
 
-                                            //Initialisation du nombre de mauvaise reponse
+                                             //Initialisation du nombre de mauvaise reponse
                                                 nbr_mauvaise_reponse = 0;
                                             }
                                             function resultatGeneralDAlphabet() {

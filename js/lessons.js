@@ -205,10 +205,9 @@ $('document').ready(function() {
         }
     }
     function matiere() {
-    
+
         etudeDesMatieres();
         modificationDuChoixDApprentissage();
-        
         function etudeDesMatieres() {
             switch(niveau) {
                 case 1 : if(datas[0].length < 3) alphabet(); break;

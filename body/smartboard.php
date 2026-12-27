@@ -11,12 +11,12 @@
 
 <!--		<?php 
 			try{
-				$serveur = 'localhost';
+				$server = 'localhost';
 				$db = 'mon_site';
 				$login = 'root';
 				$pass = "";
 
-				$connexion = new PDO("mysql:host=$serveur;dbname=$db;charset=utf8",$login,$pass);
+				$connexion = new PDO("mysql:host=$server;dbname=$db;charset=utf8",$login,$pass);
 				$connexion->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
 
 					$requete = $connexion->prepare("SELECT * FROM dictionnaire");

@@ -96,7 +96,7 @@ function syllabes() {
                     function chargerCorpsDApprentissageSyllabe() {
                         attendre(800,() => { chargementParDefautDuTableauNoir(); });
                         chargerLessonDeSyllabeApprentissage();
-                    }
+                    } 
                 }
                 function afficherApprentissageSyllabe() {
                     afficherApprentissage(datas);

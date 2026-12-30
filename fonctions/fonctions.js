@@ -56,7 +56,7 @@ function affichageAnimeDesSyllabes(caracteres_selectionnees = [], caractere = ""
             if (caracteres_selectionnees.indexOf(caractere) == -1) {
                 if (caractere == caractere_du_tableau) {
                     td.css("opacity", 1);
-                    attendre(100 * (7 - td.index(),() => { td.css("opacity", 0); }));
+                    attendre(100 * (7 - td.index()),() => { td.css("opacity", 0); });
                 }
             }
         }
@@ -671,7 +671,7 @@ function chargerLessonDeSyllabeApprentissage() {
 
                 let span = e.target;
                 let caractere_du_panneau = span.textContent;
-
+                
                 if (span.style.color == "orange") {
                     alert('ߛߌ߬ߙߊ߬ߕߊ ߏ߬ ߜߋ߲߭ ߠߎ߬ ߘߋ߲߰ߣߍ߲߬ ߞߘߐ ߟߋ߬߹');
                     return false;
@@ -697,7 +697,7 @@ function chargerLessonDeSyllabeApprentissage() {
                         }
                     }
                 }
-                affichageAnimeDesSyllabes();
+                affichageAnimeDesSyllabes(caracteres_choisis_du_panneau, caractere_du_panneau);
             });
         }
     }

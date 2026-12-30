@@ -1,4 +1,6 @@
-h1 {
-    text-align: center;
-    color: blue;
+#message_de_bien_venu_au_blog {
+    width: 80%;
+    margin: 2rem auto;
+    font-size: 1.25rem;
+    font-weight: bold;
 }

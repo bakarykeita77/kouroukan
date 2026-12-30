@@ -1003,6 +1003,7 @@ function consonnesEtudiees(lesson_d_apprentissage_syllabes) {
     let consonnes_etudiees = [];
     if (lesson_d_apprentissage_syllabes != undefined) {
         lesson_d_apprentissage_syllabes.forEach(element => {
+            if(element[0] != undefined)
             if (consonnes_etudiees.indexOf(element[0].split("")[0]) == "-1") consonnes_etudiees.push(element[0].split("")[0]);
         });
         return consonnes_etudiees;
@@ -1794,7 +1795,7 @@ function lessonSuivante(lesson_en_cours) {
 }
 function lessonDApprentissageDuServeur(datas) {
     let niveau = JSON.parse(sessionStorage.getItem("niveau")) - 1;
-    let lesson_d_apprentissage_du_serveur = [[],[],[],[],[],[],[]];
+    let lesson_d_apprentissage_du_serveur = undefined;
 
     if (datas[niveau].length != 0) {
         for (let i = 0; i < datas[niveau].length; i++) {
@@ -1812,7 +1813,7 @@ function lessonDApprentissageDuServeur(datas) {
 function lessonDApprentissagePreAlphabetDuServeur(datas) {
 
     let lesson_d_apprentissage = [];
-
+    
     if (datas.length === 0) { console.log("La variable datas est vide !"); }
     if (datas.length != 0) {
         for (let i = 0; i < datas[0].length; i++) {
@@ -1945,10 +1946,6 @@ function malaxer(tableau, n = tableau.length) {  // Le deuxieme parametre est fa
     return mixted_table;
 }
 function marquerLeCaractere(caractere_container) {
-
-console.log(caractere_container.css("color"));
-console.log(caractere_container.text());
-
     if (caractere_container.css("color") != "rgb(255, 165, 0)") {
         var bc = caractere_container.css('background-color');
         var consonne_background = (bc == 'rgb(170, 170, 170)') ? 'rgb(255, 255, 255)' : 'rgb(170, 170, 170)';

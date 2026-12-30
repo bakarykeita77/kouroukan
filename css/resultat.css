@@ -1,7 +1,7 @@
 #fermer_resultat {
     top: 3.5rem;
     z-index: 2;
-    transform: scale(1.5);
+    transform: scale(1.25);
 }
 .resultat_general h3 { margin: 1rem 0 0; }
 #etudiant h1, #etudiant span { display:inline-block; margin: 0.25rem; }
@@ -25,7 +25,7 @@
 #resultat_matieres_liste ul { padding: 0; margin: 0; }
 #resultat_matieres_liste li { 
     display: inline-block; 
-    margin: 0 0.25rem;
+    margin: 0 1px;
     padding: 0.5rem 0.25rem;
     list-style: none;
     width: max-content;
@@ -51,13 +51,13 @@
 #resultat_matieres_liste .li_actif::after {
     position: absolute;
     content: "\25B6";
-    transform: rotate(90deg) scale(3);
+    transform: rotate(90deg) scale(2);
     top: 2.75rem;
     left: 40%;
-    color: #bbb;
+    color: #999;
 }
 #resultat_corps{
-    max-height: calc(100vh - 20rem);
+    max-height: calc(100vh - 25rem);
     overflow-y: auto;
     z-index: 0;
 }

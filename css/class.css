@@ -466,6 +466,20 @@ del {
 
 /* --------------------------------------------------------------------------------------------------------- */
 
+.gros_titre_de_lecture {
+    height: 3rem;
+    line-height: 4rem;
+    width: 60%;
+    border-bottom: 1px solid #aaa;
+    margin: auto;
+    padding: 0 2rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------------------------------------- */
+
 
 .hand {
     position: absolute;

@@ -17,7 +17,7 @@
 			$email     = $_GET['email'];
 			$password  = $_GET['password'];
 			
-			ajouterClient($prenom, $nom, $naissance, $sexe, $adresse, $email, $password);
+			addClient($prenom, $nom, $naissance, $sexe, $adresse, $email, $password);
 
 			header("location:/php/gestion_clients.php");
 		 break;

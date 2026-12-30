@@ -11,7 +11,7 @@
     font-size: 1.2rem;
     font-weight: bolder;
 }
-#message_de_bienvenu { margin-bottom: 2rem; }
+#message_de_bienvenu { margin-bottom: 4rem; }
 #affiche_programme {
     position: relative;
     height: 2rem;

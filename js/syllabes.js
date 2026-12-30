@@ -104,10 +104,11 @@ function syllabes() {
                     attendre(1600,() => { ecris("apprentissage_notification_corps", "ߞߎ߬ߘߎ߫ ߣߘߍ߬ߡߊ ߘߌ߲߯ ߘߎ߭ߡߊ߬ ߞߊ߬ ߛߌ߬ߙߕߊ߬ ߥߟߊߟߋ߲ ߦߌ߬ߘߊ߬."); });
                 }
                 function apprendreSyllabe() {
-
+                    
                     rappelDesBoutons();
                     initialiserProgressBar();
                     apprenezSyllabe();
+
 
                     function rappelDesBoutons() {
                         $("#apprentissage_body").click(function (e) {
@@ -140,7 +141,7 @@ function syllabes() {
                             let global_clicks_counter = 0;
 
                             if(nouvelles_consonnes.indexOf(nouvelle_consonne) != -1) actualiserApprentissageSyllabe();
-
+                            
                             memoriserLesNouvellesConsonnes();
                             memoriserLesConsonnesChoisies();
                             suivreLApprentissage();
@@ -176,8 +177,7 @@ function syllabes() {
                                     $.each(td, function () {
                                         let compteur_td_click = 0;
                                         $(this).click(function () {
-                                            
-                                            if($("#caracteres_container").css("top") == "0px") secouer($("#apprentissage_dialogue_btns"));
+
                                             attendre(250,() => { if(compteur_de_syllabes == 1) masquerNotification(); });
 
                                             if($("#apprentissage_dialogue_btns").css("display") == "flex") {
@@ -338,7 +338,7 @@ function syllabes() {
                     function afficherExerciceSyllabe() {
                         afficherExercice();
                         masquerNotification();
-                        sattendre(100,() => {
+                        attendre(100,() => {
                             let delay = 650+80*$("#exercice_body .table_parlante td").length;
                             attendre(delay,() => {
                                 ecris("exercice_notification_corps", "ߘߋ߰ߣߍ߲߬ ߞߎߘߊ ߟߎ߫ ߟߋ߬ ߢߊ߯ߡߌߣߍ߲߫ ߢߐ߲ ߘߐ߫ ߣߌ߲߬ .ߣߴߌ ߛߋ߫ ߘߊ߫ ߞߵߊ߬ߟߎ߬ ߓߍ߯ ߢߊߓߐ߫ ߗߡߍ߬ߘߐ߬ߦߊ߫ ߗߍ߬ߡߍ ߟߊ߫ ߏ߬ߘߐ߬ ߌ ߓߘߊ߫ ߛߎߘߊ߲߫ .ߢߌ߬ߣߌ߲߬ߞߊߟߌ߬ ߞߘߎ ߘߌ߯߭ ߘߎ߭ߡߊ߬߸ ߦߴߌ ߕߟߏߡߊߟߐ߬ ߢߌ߬ߣߌ߲߬ߞߊ߬ߟߌ ߟߎ߬ ߟߊ߫ ߞߋߟߋ߲߫ ߞߋߟߋ߲߫߸ ߦߵߊ߬ߟߎ߫ ߦߌ߬ߘߊ߬߸ ߦߋ߫ ߓߊ߲߫ ߞߊ߬ ߛߊߞߍߟߌ߫ ߞߘߎ ߘߌ߲߯߸ ߞߵߊ߬ߟߎ߬ ߛߊߞߍ߫.");
@@ -664,6 +664,7 @@ function syllabes() {
                     var q_revision_total = parseIntNko(lesson_d_apprentissage_syllabes.length);
 
                     console.log("Début de revision");
+                    alert("L667: Début de revision");
 
                     lesson_active = "revision";
 
@@ -684,7 +685,7 @@ function syllabes() {
                             $(".notification_titre").text("ߜߋ߲߭ ߣߐ߰ߡߊ߬ߛߍߦߌ");
                         }
                         function chargerRevisionSyllabeBody() {
-                            var evaluation_body_html = revisionBodyHTML();
+                            let evaluation_body_html = revisionBodyHTML();
                             $("#revision_body").html(evaluation_body_html);
                             
                             function revisionBodyHTML() {
@@ -723,6 +724,7 @@ function syllabes() {
                                         let lesson_d_apprentissage_syllabes_du_serveur = lessonDApprentissageDuServeur(datas);
                                         
                                         for (let i = 0; i < lesson_d_apprentissage_syllabes_du_serveur.length; i++) { 
+                                            if(lesson_d_apprentissage_syllabes_du_serveur[i][0] != undefined)
                                             if($.inArray(lesson_d_apprentissage_syllabes_du_serveur[i][0].split("")[0], syllabes_apprises_du_serveur) == -1) syllabes_apprises_du_serveur.push(lesson_d_apprentissage_syllabes_du_serveur[i][0]); 
                                         }
                                         return syllabes_apprises_du_serveur;
@@ -998,12 +1000,14 @@ function syllabes() {
                                                                 if(datas[1].length == 0) {
                                                                     sendLessonDataToDB("syllabes_apprentissage", lesson_d_apprentissage_syllabes);
                                                                     console.log("Lesson d'apprentissage syllabes est envoyée à la base de donnée.");
+                                                                    alert("Lesson d'apprentissage syllabes est envoyée à la base de donnée.");
                                                                 }
                                                                 if(datas[1].length != 0) {
                                                                     for (let i = 0; i < datas[1].length; i++) {
                                                                         if(datas[1][i] != undefined) if(datas[1][i].phase == "syllabes_apprentissage") {
                                                                             updateLessonData(id_syllabes_lesson_1,lesson_d_apprentissage_syllabes);
                                                                             console.log("Lesson d'apprentissage syllabes est modifiée à la base de donnée.");
+                                                                            alert("Lesson d'apprentissage syllabes est modifiée à la base de donnée.");
                                                                         }
                                                                     }
                                                                 }

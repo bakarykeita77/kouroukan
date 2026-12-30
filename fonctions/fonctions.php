@@ -136,46 +136,47 @@
 			
 			header("Location: /?username=root&db=kouroukan");
 			exit;
-        }   
-		function addClient($prenom, $nom, $naissance, $sexe, $adresse, $email, $password){
+        } 
+		function addClient($prenom,$nom,$naissance,$sexe,$adresse,$email,$pass) {
 			global $db;
-
-			$sql = "INSERT INTO users(prenom, nom, naissance, sexe, adresse, email, password)
-					VALUES(:prenom, :nom, :naissance, :sexe, :adresse, :email, :password)
-			";
-
-			$requette = $db->prepare($sql);
-
-			$requette->bindValue(':prenom',   $prenom,   PDO::PARAM_STR);
-			$requette->bindValue(':nom',      $nom,      PDO::PARAM_STR);
-			$requette->bindValue(':naissance',$naissance,PDO::PARAM_STR);
-			$requette->bindValue(':sexe',     $sexe,     PDO::PARAM_STR);
-			$requette->bindValue(':adresse',  $adresse,  PDO::PARAM_STR);
-			$requette->bindValue(':email',    $email,    PDO::PARAM_STR);
-			$requette->bindValue(':password', $password, PDO::PARAM_STR);
-
-			$utilisateurs =  $requette->execute();
-			return $utilisateurs;
-		 }
-		function ajouterClient($prenom, $nom, $naissance, $sexe, $adresse, $email, $password){
-			global $db;
-
-			$sql = "INSERT INTO users(prenom, nom, naissance, sexe, adresse, email, password)
-					VALUES(:prenom, :nom, :naissance, :sexe, :adresse, :email, :password)
-			";
-
-			$requette = $db->prepare($sql);
-
-			$requette->bindValue(':prenom',   $prenom,   PDO::PARAM_STR);
-			$requette->bindValue(':nom',      $nom,      PDO::PARAM_STR);
-			$requette->bindValue(':naissance',$naissance,PDO::PARAM_STR);
-			$requette->bindValue(':sexe',     $sexe,     PDO::PARAM_STR);
-			$requette->bindValue(':adresse',  $adresse,  PDO::PARAM_STR);
-			$requette->bindValue(':email',    $email,    PDO::PARAM_STR);
-			$requette->bindValue(':password', $password, PDO::PARAM_STR);
-
-			$utilisateurs =  $requette->execute();
-			return $utilisateurs;
+			
+		 /*
+		  Voyons si le mail envoye par l'utilisateur n'est pas deja utilisé.
+		  Pour cela, on extrait et place tous les emails déja enregistrés de la base de données dans une variable $emails_table.
+		 */
+			$requette = $db->prepare("SELECT email FROM users");
+			$requette->execute();
+			$emails = $requette->fetchAll();
+			
+			$emails_table = [];
+			for($i=0;$i<count($emails);$i++) $emails_table[$i] = $emails[$i]['email'];
+	
+		 /*
+		  On teste la présence de l'email saisi dans la variable $emails_table.
+		  Si oui un message s'affiche pour signaler l'utilisateur que cet email est déja utilisé.
+		  Si non le processus d'inscription est engagé.
+		 */
+			if(in_array($_POST['email'],$emails_table) == false) {
+			
+				$sql = "INSERT INTO users(prenom, nom, naissance, sexe, adresse, email, pass)
+						VALUES(:prenom, :nom, :naissance, :sexe, :adresse, :email, :pass)
+				";
+	
+				$requette = $db->prepare($sql);
+	
+				$requette->bindValue(':prenom',   $prenom,   PDO::PARAM_STR);
+				$requette->bindValue(':nom',      $nom,      PDO::PARAM_STR);
+				$requette->bindValue(':naissance',$naissance,PDO::PARAM_STR);
+				$requette->bindValue(':sexe',     $sexe,     PDO::PARAM_STR);
+				$requette->bindValue(':adresse',  $adresse,  PDO::PARAM_STR);
+				$requette->bindValue(':email',    $email,    PDO::PARAM_STR);
+				$requette->bindValue(':pass',     $pass,     PDO::PARAM_STR);
+	
+				$utilisateurs =  $requette->execute();
+				return $utilisateurs;
+			}else{ 
+				header("location:".$_SERVER['HTTP_REFERER']);   
+			}
 		 }
 		function getAllClients(){
 			global $db;
@@ -186,11 +187,25 @@
 			$requette->execute();
 			return $utilisateurs = $requette->fetchAll(PDO::FETCH_ASSOC);
 		 }
-		function getClient($id){
+		function getAllInfo($matiere,$id_client) {
 			global $db;
-
+			
+			$sql = "SELECT * FROM ".$matiere." WHERE id_client = :id_client";
+			
+			$requete = $db -> prepare($sql);
+			$requete -> bindValue(':id_client', $id_client, PDO::PARAM_INT);
+			$requete -> execute();
+			$data = $requete-> fetch(PDO::FETCH_ASSOC);
+			
+			return $data;
+		 }
+		function getClient($id) {
+			$niveau = securiser($niveau);
+			$niveau = (int) $niveau;
+			global $db;
+	
 			$sql = "SELECT * FROM users WHERE id=:id";
-
+	
 			$requette = $db->prepare($sql);
 			$requette->bindValue(':id',$id,PDO::PARAM_INT);
 			$requette->execute();
@@ -226,6 +241,20 @@
 			$utilisateurs =  $requette->execute();
 			return $utilisateurs;
 		 }
+		function modifierLesson($id,$matiere,$lesson,$note) {
+			global $db;
+	
+			$sql = "UPDATE ".$matiere." SET lesson=:lesson, note=:note WHERE id=:id";
+	
+			$requette = $db->prepare($sql);
+	
+			$requette->bindValue(':id',$id,PDO::PARAM_INT);
+			$requette->bindValue(':lesson',$lesson,PDO::PARAM_STR);
+			$requette->bindValue(':note',$note,PDO::PARAM_INT);
+	
+			$matiere_actualisee = $requette->execute();
+			return $matiere_actualisee;
+		 }
 		function nbrEmails(){
 			global $db;
 
@@ -259,7 +288,25 @@
 			$utilisateurs =  $requette->execute();
 			return $utilisateurs;
 		}
-		function archiverLesson($id_client,$niveau,$course){}
+		function archiverLesson($id_client,$matiere,$niveau,$phase,$lesson,$note) {
+			global $db;
+			
+			$sql = "INSERT INTO ".$matiere." (id_client,niveau,phase,lesson,note)
+					VALUES (:id_client,:niveau,:phase,:lesson,:note)";
+				   
+			$requete = $db -> prepare($sql);
+			
+			$requete -> bindValue(':id_client', $id_client, PDO::PARAM_INT);
+			$requete -> bindValue(':niveau',    $niveau,    PDO::PARAM_INT);
+			$requete -> bindValue(':phase',     $phase,     PDO::PARAM_STR);
+			$requete -> bindValue(':lesson',    $lesson,    PDO::PARAM_STR);
+			$requete -> bindValue(':note',      $note,      PDO::PARAM_INT);
+			
+			$requete -> execute();
+			$data = $requete -> fetchAll();
+			
+			return $data;
+		 }
 		function archiverNotes($numero, $question, $reponse, $points){
 			global $db;
 
@@ -296,6 +343,44 @@
 		    $sql = "INSERT INTO alphabet (id_client,matiere,phase,cour,note)
 		            VALUES ($id_user,$course,$phase,$course,$point)";
 		}
+		function securiser($donnee) {
+			$donnee = trim($donnee);
+			$donnee = stripslashes($donnee);
+			$donnee = strip_tags($donnee);
+			
+			return $donnee;
+		 }
+		
+		function supprimerLesson($matiere,$id_client) {
+			global $db;
+	
+			$sql = "DELETE FROM ".$matiere." WHERE id_client=:id_client";
+	
+			$requette = $db->prepare($sql);
+			$requette->bindValue(':id_client', $id_client, PDO::PARAM_INT);
+			$data =  $requette->execute();
+			return $data;
+		 }
+		function uploadImage($table_name,$id_client,$name,$extension,$taille,$type,$image) {
+			global $db;
+			
+			$sql = "INSERT INTO `{$table_name}`(id_client,nom,extension,taille,type,image) 
+					VALUES(:id_client,:nom,:extension,:taille,:type,:image)";
+			$requete = $db -> prepare($sql);
+			
+			$requete -> bindValue(':id_client', $id_client, PDO::PARAM_INT);
+			$requete -> bindValue(':nom',       $name,      PDO::PARAM_STR);
+			$requete -> bindValue(':extension', $extension, PDO::PARAM_STR);
+			$requete -> bindValue(':taille',    $taille,    PDO::PARAM_INT);
+			$requete -> bindValue(':type',      $type,      PDO::PARAM_STR);
+			$requete -> bindValue(':image',     $image,     PDO::PARAM_STR);
+			
+			$image_data = $requete -> execute();
+			return $image_data;
+		 }
+	
+
+
 		
 		function dataURI_encode($file) {
 		  //argument devant etre un chemin vers le fichier à encoder

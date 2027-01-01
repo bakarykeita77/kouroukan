@@ -1803,11 +1803,14 @@ function lessonDApprentissageDuServeur(datas) {
             if (datas[niveau][i].phase != undefined)
             if (datas[niveau][i].phase.split("_")[1] == "apprentissage") {
                 let lesson = JSON.parse(datas[niveau][i].lesson);
-                for (let j = 0; j < lesson.length; j++) lesson_d_apprentissage_du_serveur[j] = lesson[j];
+                for (let j = 0; j < lesson.length; j++) {
+                    lesson_d_apprentissage_du_serveur[j] = lesson[j];
+                }
             }
         }
     }
-    lesson_d_apprentissage_du_serveur = (lesson_d_apprentissage_du_serveur == undefined) ? [[],[],[],[],[],[],[]] : lesson_d_apprentissage_du_serveur;
+    lesson_d_apprentissage_du_serveur = (lesson_d_apprentissage_du_serveur == undefined) ? [] : lesson_d_apprentissage_du_serveur;
+    alert("L1813: \n\n Apprentissage du serveur est \n"+JSON.stringify(lesson_d_apprentissage_du_serveur));
     return lesson_d_apprentissage_du_serveur;
 }
 function lessonDApprentissagePreAlphabetDuServeur(datas) {
@@ -3109,7 +3112,7 @@ function sendLessonDataToDB(lesson_phase, lesson_data) {
     var phase = lesson_phase;
     var lesson = JSON.stringify(lesson_data);
     var note = pourcentagePoint(lesson_data);
-
+alert('id_client = '+id_client+'\nmatiere = '+matiere+'\nniveau = '+niveau+'\nphase = '+phase+'\nlesson = '+lesson+'\nnote = '+note);
     const data_to_send = new URLSearchParams({
         id_client: id_client,
         matiere: matiere,
@@ -3118,6 +3121,7 @@ function sendLessonDataToDB(lesson_phase, lesson_data) {
         lesson: lesson,
         note: note
     });
+alert("data to send: \n\n"+data_to_send);
     
     fetch("../php/actions.php", {
         method: "POST",

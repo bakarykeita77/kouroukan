@@ -28,7 +28,7 @@ function syllabes() {
         var niveau = JSON.parse(sessionStorage.getItem("niveau"));   // Voir programmes.js fonction storagesDuProgramme().
     
         resultatGeneral(datas);
-    
+
         if (niveau === 2) {
 
             let lesson_active = "";
@@ -1000,7 +1000,7 @@ function syllabes() {
                                                                 if(datas[1].length == 0) {
                                                                     sendLessonDataToDB("syllabes_apprentissage", lesson_d_apprentissage_syllabes);
                                                                     console.log("Lesson d'apprentissage syllabes est envoyée à la base de donnée.");
-                                                                    alert("Lesson d'apprentissage syllabes est envoyée à la base de donnée.");
+                                                                    alert("Lesson d'apprentissage syllabes est envoyée à la base de donnée: \n"+JSON.stringify(lesson_d_apprentissage_syllabes));
                                                                 }
                                                                 if(datas[1].length != 0) {
                                                                     for (let i = 0; i < datas[1].length; i++) {

@@ -1,18 +1,16 @@
 <?php
     session_start();
     
+
     $id_client = isset($_SESSION["id_client"]) ? $_SESSION["id_client"]:'';
     $nom_table_image = isset($_POST['nom_table_image'])? $_POST['nom_table_image']:'';
-    
-
    
     if($id_client){
-        
         if($_SESSION["id_client"]){
-            
-            include __DIR__ . '/connexionToDB.php';
+                   
+            require_once __DIR__ . "/../includes/connexionToDB.php";
             global $db;
-            
+
             if(!empty($_FILES['image']['tmp_name'])){
                 
              /* Extraction des images déja enregistées pour comparaison avec la nouvelle image afin d'éviter les doublons. */

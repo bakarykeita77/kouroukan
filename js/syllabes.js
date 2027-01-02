@@ -18,7 +18,7 @@ function syllabes() {
         }
     }
     /* Fin de recuperation des id */
-    
+  
 
     if(datas[0].length === 3) { // La matère alphabet doit etre achevée avant de commencer les syllabes.
 
@@ -35,14 +35,13 @@ function syllabes() {
             let element_actif = "";
 
             let quantite_normale_de_click = 1;
-
+            
             let memoire_consonnes_etudiees = consonnesEtudieesDuServeur(datas);
             let consonnes_choisies = [];
 
             let lesson_d_apprentissage_syllabes = [];
             let lesson_d_exercice_syllabes = [];
             let lesson_d_evaluation_syllabes = [];
-
             let lesson_d_apprentissage_syllabes_du_serveur = lessonDApprentissageDuServeur(datas);
             let lesson_d_exercice_syllabes_du_serveur = lessonDExerciceDuServeur(datas);
 
@@ -51,7 +50,6 @@ function syllabes() {
             let lesson_de_syllabes_revision_du_jour = [];
             let lesson_de_syllabes_evaluation_du_jour = [];
             
-        
             apprentissageSyllabe();
             exerciceSyllabe();
             revisionSyllabe();
@@ -664,7 +662,6 @@ function syllabes() {
                     var q_revision_total = parseIntNko(lesson_d_apprentissage_syllabes.length);
 
                     console.log("Début de revision");
-                    alert("L667: Début de revision");
 
                     lesson_active = "revision";
 
@@ -1003,6 +1000,7 @@ function syllabes() {
                                                                     alert("Lesson d'apprentissage syllabes est envoyée à la base de donnée: \n"+JSON.stringify(lesson_d_apprentissage_syllabes));
                                                                 }
                                                                 if(datas[1].length != 0) {
+                                                    alert('L1003 \n id_apprentissage est '+id_syllabes_lesson_1+'\n\nApprentissage est\n'+lesson_d_apprentissage_syllabes);      
                                                                     for (let i = 0; i < datas[1].length; i++) {
                                                                         if(datas[1][i] != undefined) if(datas[1][i].phase == "syllabes_apprentissage") {
                                                                             updateLessonData(id_syllabes_lesson_1,lesson_d_apprentissage_syllabes);
@@ -1029,12 +1027,15 @@ function syllabes() {
                                                                 if(datas[1].length == 0) {
                                                                     sendLessonDataToDB("syllabes_exercice", lesson_d_exercice_syllabes);
                                                                     console.log("Lesson d'exercice syllabes est envoyée à la base de donnée.");
+                                                                    alert("Lesson d'exercice syllabes est envoyée à la base de donnée.");
                                                                 }
                                                                 if(datas[1].length != 0) {
+                                                    alert('L1033 \n id_exercice est '+id_syllabes_lesson_2+'\n\nExercice est\n'+lesson_d_exercice_syllabes);      
                                                                     for (let i = 0; i < datas[1].length; i++) {
                                                                         if(datas[1][i] != undefined) if(datas[1][i].phase == "syllabes_exercice") {
                                                                             updateLessonData(id_syllabes_lesson_2,lesson_d_exercice_syllabes);
                                                                             console.log("Lesson d'exercice syllabes est modifiée à la base de donnée.");
+                                                                            alert("Lesson d'exercice syllabes est modifiée à la base de donnée.");
                                                                         }
                                                                     }
                                                                 }

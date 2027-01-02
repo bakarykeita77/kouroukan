@@ -1,5 +1,5 @@
 <?php
-
+/*
 	$server = getenv('DB_HOST') ?: 'localhost';
 	$login = getenv('DB_USER') ?: 'root';
 	$pass = getenv('DB_PASSWORD') ?: '';
@@ -11,6 +11,4 @@
 		$bd->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
 	}
 	catch(PDOException $e){echo'Erreur :'.$e->getMessage();}
-
-
 ?>

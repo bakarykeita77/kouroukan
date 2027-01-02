@@ -4,8 +4,10 @@
   /*----------------------------------------------------------------------------------------------
     Connexion à la base de données
   ----------------------------------------------------------------------------------------------*/
+        
     require_once __DIR__ . "/../includes/connexionToDB.php";
     global $db;
+
     $niveau = isset($_POST['niveau']) ? $_POST['niveau'] : null;
     $niveau = (int) $niveau+1;
 ?>

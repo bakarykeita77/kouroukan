@@ -5,9 +5,9 @@
     if($id_client){
         if($_SESSION["id_client"]){
             
-            include __DIR__ . '/../includes/connexionToDB.php';
-            global $db; 
-            
+            require_once __DIR__ . "/../includes/connexionToDB.php";
+            global $db;
+
             if(!empty($_FILES['image']['tmp_name'])){
                 
                 $nom = $_FILES['image']['name'];

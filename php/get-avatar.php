@@ -1,5 +1,6 @@
 <?php
-    include __DIR__ . '/../includes/connexionToDB.php';
+    
+    require_once __DIR__ . "/../includes/connexionToDB.php";
     global $db;
     
     $id_client = $_GET['id_client'];

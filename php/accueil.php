@@ -7,12 +7,12 @@ session_start();
       
     if($client_email != '' && $client_pass != ''){
       
-      // Connexion à la base de données
-        require __DIR__ . "/../includes/connexionToDB.php";
-        global $db;
-
       /*---------------------------------------------------------------------------------------------------*/
       //Control de la presence des données reçues dans la table users
+        
+        require_once __DIR__ . "/../includes/connexionToDB.php";
+        global $db;
+
         $requette = $db->prepare( "SELECT * FROM users WHERE email = ?" );
         $requette->execute(array($client_email));
         $client = $requette->fetchAll();

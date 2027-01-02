@@ -1,6 +1,7 @@
 <?php
 session_start();
-include __DIR__ . "/connexionToDB.php";
+
+require_once __DIR__ . "/../includes/connexionToDB.php";
 global $db;
 
 if($_SESSION['connected']){

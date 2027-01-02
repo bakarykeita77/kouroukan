@@ -4,8 +4,14 @@
   /*----------------------------------------------------------------------------------------------
     Connexion à la base de données
   ----------------------------------------------------------------------------------------------*/
-    require_once __DIR__ ."/../includes/connexionToDB.php";
+    require_once __DIR__ . "/../includes/connexionToDB.php";
     global $db;
+
+  /*----------------------------------------------------------------------------------------------
+    Importation des fonctions php.
+  ----------------------------------------------------------------------------------------------*/
+    require_once __DIR__ . "/../fonctions/fonctions.php";
+
     
   /*----------------------------------------------------------------------------------------------
     Reception des données réçues.
@@ -88,7 +94,7 @@
 
 	
   /* Après récupération des données reçues, la requette correspondante est éxécutée et la redirection est faite immediatement sur la page de provenance*/
-	header("location: ".$_SERVER['HTTP_REFERER']);
+	  header("location: ".$_SERVER['HTTP_REFERER']);
 	/*
 	echo "<script>
 	        alert('Brav0! Action accomplie.');

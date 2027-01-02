@@ -1,9 +1,9 @@
 <?php
 
     $server = getenv('DB_HOST') ?: 'localhost';
+    $dbname = getenv('DB_NAME') ?: 'kouroukan';
     $user = getenv('DB_USER') ?: 'root';
     $pass = getenv('DB_PASSWORD') ?: '';
-    $dbname = getenv('DB_NAME') ?: 'kouroukan';
 
     try{
         $db = new PDO("mysql:host=$server;dbname=$dbname;charset=utf8",$user,$pass);
